@@ -30,29 +30,35 @@ function resolveEndpoint() {
 
 export const isFeedbackEnabled = Boolean(resolveEndpoint());
 
-/** Abre o aplicativo de e-mail com nome, e-mail e mensagem já preenchidos. */
-function openEmailDraft({ name, email, message }) {
+function defaultNavigate(url) {
   if (typeof window === 'undefined') return;
+  window.location.assign(url);
+}
 
+/** Abre o aplicativo de e-mail com nome, e-mail e mensagem já preenchidos. */
+function openEmailDraft({ name, email, message }, navigate) {
   const address = links.feedbackEmail.split('?')[0];
   const body = `Nome: ${name.trim()}\nE-mail: ${email.trim()}\n\n${message.trim()}`;
   const mailto = `${address}?subject=${encodeURIComponent(FEEDBACK_SUBJECT)}&body=${encodeURIComponent(body)}`;
 
-  window.location.href = mailto;
+  navigate(mailto);
 }
 
 /**
  * Envia o feedback como JSON para o endpoint configurado. Sem endpoint, prepara
  * um e-mail com o assunto feedbackEla+ para o visitante confirmar no app dele.
  * @param {{ name: string, email: string, message: string }} values
- * @param {{ signal?: AbortSignal }} [options]
+ * @param {{ signal?: AbortSignal, navigate?: (url: string) => void }} [options]
  * @returns {Promise<'api' | 'email'>} como o feedback foi entregue
  */
-export async function submitFeedback({ name, email, message }, { signal } = {}) {
+export async function submitFeedback(
+  { name, email, message },
+  { signal, navigate = defaultNavigate } = {},
+) {
   const endpoint = resolveEndpoint();
 
   if (!endpoint) {
-    openEmailDraft({ name, email, message });
+    openEmailDraft({ name, email, message }, navigate);
     return 'email';
   }
 

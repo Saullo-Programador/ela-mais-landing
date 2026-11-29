@@ -31,6 +31,8 @@ src/
 ├── services/             # integrações externas (envio de feedback)
 ├── styles/               # tokens de design e reset/base global
 └── utils/                # helpers puros (cx)
+.github/workflows/        # CI/CD: qualidade, segurança e deploy
+vitest.config.js          # configuração dos testes (jsdom + cobertura)
 ```
 
 Cada componente/seção mantém seu CSS junto do JSX. `styles/tokens.css` concentra as
@@ -53,8 +55,8 @@ configuração plana em `eslint.config.js`.
   `aria-invalid`/`role="alert"` nos erros e estados de envio anunciados.
 - Sem cookies ou armazenamento: o feedback vai direto para o serviço de formulário
   configurado; sem configuração, o visitante confirma o envio no próprio e-mail.
-- `public/_headers` traz CSP e headers defensivos para hosts compatíveis
-  (Netlify/Cloudflare Pages). Em outros provedores, replique os headers no painel.
+- Headers defensivos e CSP: `public/_headers` para Netlify/Cloudflare Pages e
+  `vercel.json` para Vercel. Mantenha os dois sincronizados se mudar o CSP.
 - Fonte Agrave Pro é carregada do Google Fonts; se quiser eliminar esse terceiro,
   hospede a fonte localmente e remova os `<link>` de `index.html` e a regra de CSP.
 
@@ -96,8 +98,8 @@ Não é preciso criar backend: use um serviço de formulário.
 
 Também funcionam `https://formsubmit.co/ajax/SEU_EMAIL` (sem cadastro, exige
 confirmação na primeira vez) e `https://api.web3forms.com/submit` (precisa de
-`access_key`). O `public/_headers` já libera essas três origens no `connect-src`;
-se usar outro serviço, adicione a origem dele lá (ou no painel do provedor).
+`access_key`). Essas três origens já estão no `connect-src` de `public/_headers` e
+`vercel.json`; se usar outro serviço, adicione a origem dele nos dois arquivos.
 
 ### Sem configuração
 
@@ -126,3 +128,46 @@ histórico do Git caso sejam necessárias.
 
 O botão principal aponta para o repositório do projeto. Troque `links.project` em
 `src/data/site.js` pelo endereço da loja quando o app for publicado.
+
+## CI/CD e branches
+
+Modelo adotado (padrão de equipe):
+
+- `main`: **produção**. Ninguém commita diretamente; só recebe merge via PR e é a
+  única branch que dispara deploy.
+- `develop`: integração do trabalho diário. Feature branches (`feature/**`,
+  `fix/**`) saem dela e voltam por PR.
+- `.github/workflows/ci-cd.yml` roda em pushes e PRs. O job de deploy depende da
+  aprovação de **todos** os jobs anteriores.
+
+Etapas do pipeline:
+
+1. **Qualidade**: `npm ci`, ESLint, Vitest com cobertura e build de produção. O
+   `dist/` validado também é salvo como artefato para inspeção.
+2. **Segurança**: `npm audit --audit-level=high`, varredura de segredos no
+   histórico (Gitleaks) e análise estática CodeQL (JavaScript/TypeScript).
+3. **Deploy**: somente em `push` na `main`, a CLI da Vercel faz `pull` das variáveis
+   do projeto, `build --prod` e `deploy --prebuilt --prod`. O build usa
+   `vercel.json` (framework Vite, `dist/` e headers de segurança) e recebe
+   `VITE_FEEDBACK_ENDPOINT` do GitHub.
+
+A Vercel não lê `public/_headers`; os mesmos headers de segurança estão em
+`vercel.json`. Se alterar o CSP, atualize **os dois** arquivos. Não conecte o repo
+também à integração Git da Vercel, senão haverá dois deploys por push: use o
+GitHub Actions como única fonte de deploy (ou desative "Automatic Deployments" na
+Vercel).
+
+Configuração no GitHub (Settings → Secrets and variables → Actions):
+
+| Nome | Tipo | Valor |
+| --- | --- | --- |
+| `VERCEL_TOKEN` | Secret | Token de acesso da Vercel |
+| `VERCEL_ORG_ID` | Secret | ID da equipe/conta (em `team_xxx`/`user_xxx`) |
+| `VERCEL_PROJECT_ID` | Secret | ID do projeto criado na Vercel (`prj_xxx`) |
+| `VITE_FEEDBACK_ENDPOINT` | Variable | URL do Formspree/serviço de formulário |
+
+Recomenda-se proteger `main` em Settings → Branches: exigir PR, exigir os checks
+do CI/CD, pelo menos 1 aprovação e bloquear pushes diretos.
+
+Localmente, `npm run ci` reproduz lint + testes com cobertura + auditoria + build.
+O Dependabot atualiza dependências e actions semanalmente via PR.
