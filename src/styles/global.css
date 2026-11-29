@@ -6,6 +6,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -62,6 +63,12 @@ ol {
   outline: 3px solid var(--color-focus);
   outline-offset: 3px;
   border-radius: 8px;
+}
+
+@media (max-width: 920px) {
+  html {
+    scroll-padding-top: 82px;
+  }
 }
 
 @media (max-width: 800px) {
