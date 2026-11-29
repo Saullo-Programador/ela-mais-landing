@@ -3,7 +3,7 @@ import Logo from '../Logo/Logo.jsx';
 import { links } from '../../data/site.js';
 import './Footer.css';
 
-export default function Footer() {
+export default function Footer({ onFeedback }) {
   return (
     <footer className="footer">
       <div className="container footer-inner">
@@ -17,7 +17,9 @@ export default function Footer() {
             GitHub
           </a>
           <span aria-hidden="true">•</span>
-          <a href={links.feedbackEmail}>Contato</a>
+          <button type="button" onClick={onFeedback}>
+            Enviar feedback
+          </button>
           <span aria-hidden="true">•</span>
           <span>© {new Date().getFullYear()} Ela+</span>
         </div>

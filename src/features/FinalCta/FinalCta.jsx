@@ -1,9 +1,9 @@
-import { ArrowRight, Flower2, Mail } from 'lucide-react';
+import { ArrowRight, Flower2, MessageSquareText } from 'lucide-react';
 import Button from '../../components/Button/Button.jsx';
 import { appSpecs, links } from '../../data/site.js';
 import './FinalCta.css';
 
-export default function FinalCta() {
+export default function FinalCta({ onFeedback }) {
   return (
     <section className="final-cta" id="conheca" aria-labelledby="final-title">
       <div className="container final-inner">
@@ -29,7 +29,7 @@ export default function FinalCta() {
           <Button href={links.project} target="_blank" variant="light" iconRight={ArrowRight}>
             Ver projeto no GitHub
           </Button>
-          <Button href={links.feedbackEmail} variant="ghost-light" iconLeft={Mail}>
+          <Button onClick={onFeedback} variant="ghost-light" iconLeft={MessageSquareText}>
             Enviar feedback
           </Button>
         </div>

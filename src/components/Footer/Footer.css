@@ -31,9 +31,19 @@
   color: var(--color-text-subtle);
 }
 
-.footer-meta a:hover {
+.footer-meta a:hover,
+.footer-meta button:hover {
   color: var(--color-link-active);
   text-decoration: underline;
+}
+
+.footer-meta button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
 }
 
 @media (max-width: 800px) {
