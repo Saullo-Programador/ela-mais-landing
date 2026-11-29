@@ -1,4 +1,11 @@
 ﻿:root {
+  color-scheme: light;
+
+  /* Tipografia */
+  --font-display: 'Agrave Pro', serif;
+  --font-body: 'Agrave Pro', sans-serif;
+
+  /* Cores da marca */
   --color-primary: #852e52;
   --color-primary-dark: #762b49;
   --color-primary-light: #e15c86;
@@ -15,4 +22,11 @@
   --color-border: #f8e4e9;
   --color-border-soft: #f7e1e8;
   --color-danger: #c33e70;
+
+  /* Estados e acessibilidade */
+  --color-focus: #a32e5c;
+  --color-link-active: #b33463;
+  --color-text-subtle: #7d5263;
+  --color-kicker: #a63e63;
+  --color-hero-note: #9e4567;
 }

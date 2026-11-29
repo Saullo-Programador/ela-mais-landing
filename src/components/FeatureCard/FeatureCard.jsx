@@ -1,27 +1,25 @@
+import { cx } from '../../utils/cx';
+import './FeatureCard.css';
 
-import React from "react";
-import "./FeatureCard.css";
-
-const FeatureCard = ({
+export default function FeatureCard({
+  as: Component = 'article',
   icon: Icon,
   title,
   text,
-  className = "",
-}) => {
+  className = '',
+}) {
   return (
-    <article className={`feature-card ${className}`}>
+    <Component className={cx('feature-card', className)}>
       {Icon && (
-        <div className="feature-icon">
+        <div className="feature-icon" aria-hidden="true">
           <Icon size={27} />
         </div>
       )}
 
-      <div className="feature-content">
+      <div className="feature-card__content">
         <h3>{title}</h3>
         <p>{text}</p>
       </div>
-    </article>
+    </Component>
   );
-};
-
-export default FeatureCard;
+}

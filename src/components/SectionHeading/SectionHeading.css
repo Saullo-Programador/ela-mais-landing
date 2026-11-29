@@ -1,0 +1,27 @@
+.section-heading--center {
+  text-align: center;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--color-kicker);
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  font-weight: 700;
+}
+
+.section-heading--center .section-kicker {
+  justify-content: center;
+}
+
+.section-heading__title {
+  color: #742c4b;
+  letter-spacing: -0.035em;
+}
+
+.section-heading--center .section-heading__title {
+  margin-left: auto;
+  margin-right: auto;
+}

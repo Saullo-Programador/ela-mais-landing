@@ -1,69 +1,70 @@
-
-.btn{
-  min-height:52px;
-  padding:0 22px;
-  border-radius:99px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  font-size:15px;
-  font-weight:700;
-  transition:transform .2s,box-shadow .2s
-}
-.btn:hover,.nav-cta:hover{
-  transform:translateY(-2px)
-}
-
-.btn-primary{
-  background:#852e52;
-  color:white;
-  box-shadow:0 12px 25px #8a345329
+.btn {
+  min-height: 52px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 99px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.btn-outline{
-  border:1.5px solid #8c3656;
-  color:#79314e;
-  background:#fff9
+.btn:hover {
+  transform: translateY(-2px);
 }
 
-/* Variantes */
-.nav-cta{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  background:#812d50;
-  color:#fff;
-  padding:14px 22px;
-  border-radius:99px;
-  font-weight:600;
-  box-shadow:0 9px 24px #8c345026
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
 }
 
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 12px 25px #8a345329;
+}
 
-/* Tamanhos */
-.btn-small {
+.btn--outline {
+  border: 1.5px solid #8c3656;
+  color: #79314e;
+  background: #ffffff99;
+}
+
+.btn--light {
+  background: #fff;
+  color: #842e51;
+  min-height: 50px;
+  padding: 12px 24px;
+}
+
+.btn--small {
   padding: 8px 14px;
   font-size: 12px;
 }
 
-.btn-medium {
+.btn--medium {
   padding: 10px 20px;
   font-size: 14px;
 }
 
-.btn-large {
+.btn--large {
   padding: 14px 26px;
   font-size: 16px;
 }
 
-/* Largura */
-.btn-full {
+.btn--full {
   width: 100%;
 }
 
-/* Desabilitado */
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+@media (max-width: 480px) {
+  .btn {
+    width: 100%;
+    min-height: 50px;
+  }
 }

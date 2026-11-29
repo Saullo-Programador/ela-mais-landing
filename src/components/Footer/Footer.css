@@ -1,0 +1,41 @@
+.footer {
+  padding: 23px 0;
+  background: #fffafa;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-subtle);
+  font-size: 12px;
+  margin: 0;
+}
+
+.footer p svg {
+  color: #d84d7d;
+}
+
+.footer-inner > span {
+  font-size: 11px;
+  color: var(--color-text-subtle);
+}
+
+@media (max-width: 800px) {
+  .footer-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .footer-inner > span {
+    width: 100%;
+  }
+}

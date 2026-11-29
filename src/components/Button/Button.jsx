@@ -1,53 +1,66 @@
+import { forwardRef } from 'react';
+import { cx } from '../../utils/cx';
+import './Button.css';
 
-import React from "react";
-import "./Button.css";
+const Button = forwardRef(function Button(
+  {
+    children,
+    as,
+    href,
+    target,
+    rel,
+    onClick,
+    type = 'button',
+    variant = 'primary',
+    size = 'medium',
+    iconLeft: IconLeft,
+    iconRight: IconRight,
+    loading = false,
+    disabled = false,
+    fullWidth = false,
+    className = '',
+    ...props
+  },
+  ref,
+) {
+  const isLink = Boolean(href);
+  const Component = as ?? (isLink ? 'a' : 'button');
+  const isExternal = /^https?:\/\//i.test(href ?? '');
+  const computedRel = rel ?? (isExternal && target === '_blank' ? 'noopener noreferrer' : undefined);
 
-const Button = ({
-  children,
-  iconLeft: IconLeft,
-  iconRight: IconRight,
-  iconPosition = "left",
-  href,
-  target,
-  rel,
-  onClick,
-  variant = "primary",
-  size = "medium",
-  disabled = false,
-  loading = false,
-  fullWidth = false,
-  className = "",
-  ...props
-}) => {
-
-  const Component = href ? "a" : "button";
+  const elementProps = isLink
+    ? { href, target, rel: computedRel }
+    : {
+        type,
+        disabled: disabled || loading,
+        'aria-busy': loading || undefined,
+      };
 
   return (
     <Component
-      href={href}
-      target={target}
-      rel={rel}
-      type={!href ? props.type || "button" : undefined}
+      ref={ref}
+      className={cx(
+        'btn',
+        `btn--${variant}`,
+        `btn--${size}`,
+        fullWidth && 'btn--full',
+        className,
+      )}
       onClick={onClick}
-      disabled={disabled || loading}
-      className={`btn btn-${variant} btn-${size} ${
-        fullWidth ? "btn-full" : ""
-      } ${className}`}
+      {...elementProps}
       {...props}
     >
       {loading ? (
-        "Carregando..."
+        <span className="btn__label">Carregando...</span>
       ) : (
         <>
-          {IconLeft && <IconLeft size={18} />}
-
-          {children}
-
-          {IconRight && <IconRight size={18} />}
+          {IconLeft && <IconLeft size={18} aria-hidden="true" />}
+          <span className="btn__label">{children}</span>
+          {IconRight && <IconRight size={18} aria-hidden="true" />}
         </>
       )}
     </Component>
   );
-};
+});
 
 export default Button;

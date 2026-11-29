@@ -1,0 +1,29 @@
+.step-card {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: #fff;
+  border: 1px solid var(--color-border-soft);
+  border-radius: 18px;
+  padding: 22px;
+  box-shadow: 0 12px 30px #9d4a6410;
+}
+
+.step-card__number {
+  font-family: var(--font-display);
+  color: #c74b76;
+  font-size: 28px;
+}
+
+.step-card h3 {
+  font-family: var(--font-display);
+  margin: 3px 0 7px;
+  font-size: 19px;
+}
+
+.step-card p {
+  font-size: 13px;
+  color: var(--color-text-soft);
+  line-height: 1.5;
+  margin: 0;
+}

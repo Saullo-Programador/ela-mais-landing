@@ -1,0 +1,22 @@
+.site-shell {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 86% 14%, rgba(250, 190, 207, 0.34), transparent 29%),
+    var(--color-bg);
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--color-primary-dark);
+  box-shadow: 0 12px 30px #71354b30;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
