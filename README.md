@@ -133,12 +133,13 @@ O botão principal aponta para o repositório do projeto. Troque `links.project`
 
 Modelo adotado (padrão de equipe):
 
-- `main`: **produção**. Ninguém commita diretamente; só recebe merge via PR e é a
-  única branch que dispara deploy.
+- `main`: **produção**. A Vercel tem esta branch marcada como Production e publica
+  automaticamente a cada push. O recomendado é chegar lá por PR; push direto
+  também funciona e dispara a publicação.
 - `develop`: integração do trabalho diário. Feature branches (`feature/**`,
   `fix/**`) saem dela e voltam por PR.
-- `.github/workflows/ci-cd.yml` roda em pushes e PRs. O job de deploy depende da
-  aprovação de **todos** os jobs anteriores.
+- `.github/workflows/ci-cd.yml` roda em pushes e PRs. O job `release-check` só
+  aparece em push na `main` e só passa quando **todos** os jobs anteriores passam.
 
 Etapas do pipeline:
 
@@ -146,28 +147,39 @@ Etapas do pipeline:
    `dist/` validado também é salvo como artefato para inspeção.
 2. **Segurança**: `npm audit --audit-level=high`, varredura de segredos no
    histórico (Gitleaks) e análise estática CodeQL (JavaScript/TypeScript).
-3. **Deploy**: somente em `push` na `main`, a CLI da Vercel faz `pull` das variáveis
-   do projeto, `build --prod` e `deploy --prebuilt --prod`. O build usa
-   `vercel.json` (framework Vite, `dist/` e headers de segurança) e recebe
-   `VITE_FEEDBACK_ENDPOINT` do GitHub.
+3. **Deploy**: feito pela própria Vercel (Git integration), usando `vercel.json`
+   (framework Vite, `dist/` e headers de segurança). Não há CLI nem tokens de
+   deploy no GitHub Actions — evite configurar os dois ao mesmo tempo.
 
 A Vercel não lê `public/_headers`; os mesmos headers de segurança estão em
-`vercel.json`. Se alterar o CSP, atualize **os dois** arquivos. Não conecte o repo
-também à integração Git da Vercel, senão haverá dois deploys por push: use o
-GitHub Actions como única fonte de deploy (ou desative "Automatic Deployments" na
-Vercel).
+`vercel.json`. Se alterar o CSP, atualize **os dois** arquivos.
 
-Configuração no GitHub (Settings → Secrets and variables → Actions):
+Configuração das variáveis:
 
-| Nome | Tipo | Valor |
+| Onde | Nome | Valor |
 | --- | --- | --- |
-| `VERCEL_TOKEN` | Secret | Token de acesso da Vercel |
-| `VERCEL_ORG_ID` | Secret | ID da equipe/conta (em `team_xxx`/`user_xxx`) |
-| `VERCEL_PROJECT_ID` | Secret | ID do projeto criado na Vercel (`prj_xxx`) |
-| `VITE_FEEDBACK_ENDPOINT` | Variable | URL do Formspree/serviço de formulário |
+| GitHub → Variables | `FEEDBACK_ENDPOINT` | URL do Formspree usada no build de validação |
+| Vercel → Environment Variables (Production) | `FEEDBACK_ENDPOINT` | A mesma URL, usada no build que vai ao ar |
+
+O nome antigo `VITE_FEEDBACK_ENDPOINT` continua funcionando como fallback, mas use
+`FEEDBACK_ENDPOINT` nos lugares novos. Em `vite.config.js`, `envPrefix` inclui esse
+nome para o Vite injetá-lo no cliente; sem isso o formulário cairia no fallback de
+e-mail.
+
+O `.env` local é ignorado pelo Git; por isso a URL precisa existir nesses dois
+lugares para o envio direto funcionar tanto no CI quanto na produção.
+
+Como o nome não tem prefixo público, a Vercel aceita criar `FEEDBACK_ENDPOINT` como
+**Config** ou **Secret**. Mesmo assim, **o valor continua público no bundle**: o Vite
+precisa embuti-lo no JavaScript para o navegador fazer a requisição. Não coloque
+tokens ou chaves privadas nele. Marque o ambiente **Production** e faça um
+**Redeploy** — variáveis são lidas no build, então mudanças não afetam deploys
+antigos.
 
 Recomenda-se proteger `main` em Settings → Branches: exigir PR, exigir os checks
-do CI/CD, pelo menos 1 aprovação e bloquear pushes diretos.
+do CI/CD (inclusive `Release check — main`), pelo menos 1 aprovação e bloquear
+pushes diretos. Se o seu plano Vercel oferecer *Deployment Checks*, use esse
+check como condição para promover o deploy.
 
 Localmente, `npm run ci` reproduz lint + testes com cobertura + auditoria + build.
 O Dependabot atualiza dependências e actions semanalmente via PR.

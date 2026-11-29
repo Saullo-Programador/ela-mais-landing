@@ -9,7 +9,7 @@ const values = {
 
 describe('submitFeedback', () => {
   it('envia JSON normalizado com o assunto feedbackEla+', async () => {
-    vi.stubEnv('VITE_FEEDBACK_ENDPOINT', 'https://formspree.io/f/TESTE123');
+    vi.stubEnv('FEEDBACK_ENDPOINT', 'https://formspree.io/f/TESTE123');
     const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200 });
     vi.stubGlobal('fetch', fetchMock);
 
@@ -35,7 +35,30 @@ describe('submitFeedback', () => {
     });
   });
 
+  it('dá precedência a FEEDBACK_ENDPOINT sobre o nome legado', async () => {
+    vi.stubEnv('FEEDBACK_ENDPOINT', 'https://formspree.io/f/NOVO123');
+    vi.stubEnv('VITE_FEEDBACK_ENDPOINT', 'https://formspree.io/f/ANTIGO123');
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200 });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await submitFeedback(values);
+
+    expect(fetchMock.mock.calls[0][0]).toBe('https://formspree.io/f/NOVO123');
+  });
+
+  it('ainda aceita VITE_FEEDBACK_ENDPOINT quando o novo nome não está definido', async () => {
+    vi.stubEnv('FEEDBACK_ENDPOINT', '');
+    vi.stubEnv('VITE_FEEDBACK_ENDPOINT', 'https://formspree.io/f/ANTIGO123');
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, status: 200 });
+    vi.stubGlobal('fetch', fetchMock);
+
+    await submitFeedback(values);
+
+    expect(fetchMock.mock.calls[0][0]).toBe('https://formspree.io/f/ANTIGO123');
+  });
+
   it('prepara um e-mail com assunto e corpo quando não há endpoint', async () => {
+    vi.stubEnv('FEEDBACK_ENDPOINT', '');
     vi.stubEnv('VITE_FEEDBACK_ENDPOINT', '');
     const navigate = vi.fn();
 
@@ -50,7 +73,7 @@ describe('submitFeedback', () => {
   });
 
   it('transforma erro HTTP em FeedbackError amigável', async () => {
-    vi.stubEnv('VITE_FEEDBACK_ENDPOINT', 'https://formspree.io/f/TESTE123');
+    vi.stubEnv('FEEDBACK_ENDPOINT', 'https://formspree.io/f/TESTE123');
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500 }));
 
     await expect(submitFeedback(values)).rejects.toMatchObject({
@@ -60,14 +83,14 @@ describe('submitFeedback', () => {
   });
 
   it('transforma falha de rede em FeedbackError', async () => {
-    vi.stubEnv('VITE_FEEDBACK_ENDPOINT', 'https://formspree.io/f/TESTE123');
+    vi.stubEnv('FEEDBACK_ENDPOINT', 'https://formspree.io/f/TESTE123');
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new TypeError('Failed to fetch')));
 
     await expect(submitFeedback(values)).rejects.toBeInstanceOf(FeedbackError);
   });
 
   it('propaga cancelamento intencional sem transformá-lo em erro de envio', async () => {
-    vi.stubEnv('VITE_FEEDBACK_ENDPOINT', 'https://formspree.io/f/TESTE123');
+    vi.stubEnv('FEEDBACK_ENDPOINT', 'https://formspree.io/f/TESTE123');
     const controller = new AbortController();
     controller.abort();
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new DOMException('Abort', 'AbortError')));

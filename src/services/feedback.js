@@ -14,9 +14,11 @@ export class FeedbackError extends Error {
   }
 }
 
-/** Resolve o endpoint definido em VITE_FEEDBACK_ENDPOINT (absoluto ou relativo). */
+/** Resolve o endpoint de FEEDBACK_ENDPOINT (ou do legado VITE_FEEDBACK_ENDPOINT). */
 function resolveEndpoint() {
-  const value = import.meta.env?.VITE_FEEDBACK_ENDPOINT?.trim();
+  const value = [import.meta.env?.FEEDBACK_ENDPOINT, import.meta.env?.VITE_FEEDBACK_ENDPOINT]
+    .map((item) => (typeof item === 'string' ? item.trim() : ''))
+    .find(Boolean);
   if (!value) return null;
 
   try {
