@@ -14,9 +14,11 @@ export class FeedbackError extends Error {
   }
 }
 
-/** Resolve o endpoint definido em VITE_FEEDBACK_ENDPOINT (absoluto ou relativo). */
+/** Resolve o endpoint de FEEDBACK_ENDPOINT (ou do legado VITE_FEEDBACK_ENDPOINT). */
 function resolveEndpoint() {
-  const value = import.meta.env?.VITE_FEEDBACK_ENDPOINT?.trim();
+  const value = [import.meta.env?.FEEDBACK_ENDPOINT, import.meta.env?.VITE_FEEDBACK_ENDPOINT]
+    .map((item) => (typeof item === 'string' ? item.trim() : ''))
+    .find(Boolean);
   if (!value) return null;
 
   try {
@@ -30,29 +32,35 @@ function resolveEndpoint() {
 
 export const isFeedbackEnabled = Boolean(resolveEndpoint());
 
-/** Abre o aplicativo de e-mail com nome, e-mail e mensagem já preenchidos. */
-function openEmailDraft({ name, email, message }) {
+function defaultNavigate(url) {
   if (typeof window === 'undefined') return;
+  window.location.assign(url);
+}
 
+/** Abre o aplicativo de e-mail com nome, e-mail e mensagem já preenchidos. */
+function openEmailDraft({ name, email, message }, navigate) {
   const address = links.feedbackEmail.split('?')[0];
   const body = `Nome: ${name.trim()}\nE-mail: ${email.trim()}\n\n${message.trim()}`;
   const mailto = `${address}?subject=${encodeURIComponent(FEEDBACK_SUBJECT)}&body=${encodeURIComponent(body)}`;
 
-  window.location.href = mailto;
+  navigate(mailto);
 }
 
 /**
  * Envia o feedback como JSON para o endpoint configurado. Sem endpoint, prepara
  * um e-mail com o assunto feedbackEla+ para o visitante confirmar no app dele.
  * @param {{ name: string, email: string, message: string }} values
- * @param {{ signal?: AbortSignal }} [options]
+ * @param {{ signal?: AbortSignal, navigate?: (url: string) => void }} [options]
  * @returns {Promise<'api' | 'email'>} como o feedback foi entregue
  */
-export async function submitFeedback({ name, email, message }, { signal } = {}) {
+export async function submitFeedback(
+  { name, email, message },
+  { signal, navigate = defaultNavigate } = {},
+) {
   const endpoint = resolveEndpoint();
 
   if (!endpoint) {
-    openEmailDraft({ name, email, message });
+    openEmailDraft({ name, email, message }, navigate);
     return 'email';
   }
 

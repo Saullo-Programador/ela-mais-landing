@@ -31,6 +31,8 @@ src/
 ├── services/             # integrações externas (envio de feedback)
 ├── styles/               # tokens de design e reset/base global
 └── utils/                # helpers puros (cx)
+.github/workflows/        # CI/CD: qualidade, segurança e deploy
+vitest.config.js          # configuração dos testes (jsdom + cobertura)
 ```
 
 Cada componente/seção mantém seu CSS junto do JSX. `styles/tokens.css` concentra as
@@ -53,8 +55,8 @@ configuração plana em `eslint.config.js`.
   `aria-invalid`/`role="alert"` nos erros e estados de envio anunciados.
 - Sem cookies ou armazenamento: o feedback vai direto para o serviço de formulário
   configurado; sem configuração, o visitante confirma o envio no próprio e-mail.
-- `public/_headers` traz CSP e headers defensivos para hosts compatíveis
-  (Netlify/Cloudflare Pages). Em outros provedores, replique os headers no painel.
+- Headers defensivos e CSP: `public/_headers` para Netlify/Cloudflare Pages e
+  `vercel.json` para Vercel. Mantenha os dois sincronizados se mudar o CSP.
 - Fonte Agrave Pro é carregada do Google Fonts; se quiser eliminar esse terceiro,
   hospede a fonte localmente e remova os `<link>` de `index.html` e a regra de CSP.
 
@@ -96,8 +98,8 @@ Não é preciso criar backend: use um serviço de formulário.
 
 Também funcionam `https://formsubmit.co/ajax/SEU_EMAIL` (sem cadastro, exige
 confirmação na primeira vez) e `https://api.web3forms.com/submit` (precisa de
-`access_key`). O `public/_headers` já libera essas três origens no `connect-src`;
-se usar outro serviço, adicione a origem dele lá (ou no painel do provedor).
+`access_key`). Essas três origens já estão no `connect-src` de `public/_headers` e
+`vercel.json`; se usar outro serviço, adicione a origem dele nos dois arquivos.
 
 ### Sem configuração
 
@@ -126,3 +128,58 @@ histórico do Git caso sejam necessárias.
 
 O botão principal aponta para o repositório do projeto. Troque `links.project` em
 `src/data/site.js` pelo endereço da loja quando o app for publicado.
+
+## CI/CD e branches
+
+Modelo adotado (padrão de equipe):
+
+- `main`: **produção**. A Vercel tem esta branch marcada como Production e publica
+  automaticamente a cada push. O recomendado é chegar lá por PR; push direto
+  também funciona e dispara a publicação.
+- `develop`: integração do trabalho diário. Feature branches (`feature/**`,
+  `fix/**`) saem dela e voltam por PR.
+- `.github/workflows/ci-cd.yml` roda em pushes e PRs. O job `release-check` só
+  aparece em push na `main` e só passa quando **todos** os jobs anteriores passam.
+
+Etapas do pipeline:
+
+1. **Qualidade**: `npm ci`, ESLint, Vitest com cobertura e build de produção. O
+   `dist/` validado também é salvo como artefato para inspeção.
+2. **Segurança**: `npm audit --audit-level=high`, varredura de segredos no
+   histórico (Gitleaks) e análise estática CodeQL (JavaScript/TypeScript).
+3. **Deploy**: feito pela própria Vercel (Git integration), usando `vercel.json`
+   (framework Vite, `dist/` e headers de segurança). Não há CLI nem tokens de
+   deploy no GitHub Actions — evite configurar os dois ao mesmo tempo.
+
+A Vercel não lê `public/_headers`; os mesmos headers de segurança estão em
+`vercel.json`. Se alterar o CSP, atualize **os dois** arquivos.
+
+Configuração das variáveis:
+
+| Onde | Nome | Valor |
+| --- | --- | --- |
+| GitHub → Variables | `FEEDBACK_ENDPOINT` | URL do Formspree usada no build de validação |
+| Vercel → Environment Variables (Production) | `FEEDBACK_ENDPOINT` | A mesma URL, usada no build que vai ao ar |
+
+O nome antigo `VITE_FEEDBACK_ENDPOINT` continua funcionando como fallback, mas use
+`FEEDBACK_ENDPOINT` nos lugares novos. Em `vite.config.js`, `envPrefix` inclui esse
+nome para o Vite injetá-lo no cliente; sem isso o formulário cairia no fallback de
+e-mail.
+
+O `.env` local é ignorado pelo Git; por isso a URL precisa existir nesses dois
+lugares para o envio direto funcionar tanto no CI quanto na produção.
+
+Como o nome não tem prefixo público, a Vercel aceita criar `FEEDBACK_ENDPOINT` como
+**Config** ou **Secret**. Mesmo assim, **o valor continua público no bundle**: o Vite
+precisa embuti-lo no JavaScript para o navegador fazer a requisição. Não coloque
+tokens ou chaves privadas nele. Marque o ambiente **Production** e faça um
+**Redeploy** — variáveis são lidas no build, então mudanças não afetam deploys
+antigos.
+
+Recomenda-se proteger `main` em Settings → Branches: exigir PR, exigir os checks
+do CI/CD (inclusive `Release check — main`), pelo menos 1 aprovação e bloquear
+pushes diretos. Se o seu plano Vercel oferecer *Deployment Checks*, use esse
+check como condição para promover o deploy.
+
+Localmente, `npm run ci` reproduz lint + testes com cobertura + auditoria + build.
+O Dependabot atualiza dependências e actions semanalmente via PR.

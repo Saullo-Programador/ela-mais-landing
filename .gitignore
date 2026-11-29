@@ -1,7 +1,9 @@
 # Dependências e build
 node_modules/
 dist/
+coverage/
 .vite/
+.vercel/
 
 # Arquivos locais / segredos
 .env
