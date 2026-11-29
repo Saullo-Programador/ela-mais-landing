@@ -2,8 +2,10 @@ import Header from '../components/Header/Header.jsx';
 import Footer from '../components/Footer/Footer.jsx';
 import Hero from '../features/Hero/Hero.jsx';
 import FeatureStrip from '../features/FeatureStrip/FeatureStrip.jsx';
+import PhaseExplorer from '../features/PhaseExplorer/PhaseExplorer.jsx';
 import HowItWorks from '../features/HowItWorks/HowItWorks.jsx';
 import CareSection from '../features/CareSection/CareSection.jsx';
+import FaqSection from '../features/FaqSection/FaqSection.jsx';
 import FinalCta from '../features/FinalCta/FinalCta.jsx';
 import { features } from '../data/site.js';
 import './App.css';
@@ -20,8 +22,10 @@ export default function App() {
       <main id="conteudo" tabIndex={-1}>
         <Hero />
         <FeatureStrip features={features} />
+        <PhaseExplorer />
         <HowItWorks />
         <CareSection />
+        <FaqSection />
         <FinalCta />
       </main>
 

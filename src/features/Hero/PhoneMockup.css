@@ -1,5 +1,5 @@
 .phone-scene {
-  height: 530px;
+  height: 550px;
   position: relative;
   display: flex;
   align-items: center;
@@ -18,17 +18,26 @@
 }
 
 .phone {
-  width: 270px;
-  height: 500px;
+  width: 282px;
+  height: 525px;
   border: 8px solid #201b20;
   border-radius: 42px;
   background: #fff5f8;
   position: relative;
   z-index: 2;
   box-shadow: 0 28px 55px #71354b38, inset 0 0 0 1px #fff;
-  transform: rotate(5deg);
-  padding: 17px 15px 12px;
-  color: #58223c;
+  transform: rotate(3.5deg);
+  padding: 15px 14px 10px;
+  color: #3a1626;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.phone--dark {
+  background: #1a1015;
+  color: #faf0f4;
+  box-shadow: 0 28px 55px #1a101560, inset 0 0 0 1px #33202b;
 }
 
 .phone-notch {
@@ -36,8 +45,8 @@
   top: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 105px;
-  height: 19px;
+  width: 102px;
+  height: 18px;
   background: #201b20;
   border-radius: 0 0 14px 14px;
 }
@@ -48,29 +57,35 @@
   font-size: 9px;
   font-weight: 700;
   padding: 0 5px;
-  margin: 1px 0 19px;
+  margin: 1px 0 12px;
+  opacity: 0.78;
 }
 
 .phone-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .mini-logo {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
   font-family: var(--font-display);
   font-style: italic;
-  font-size: 19px;
-  color: #96395e;
+  font-size: 18px;
+  font-weight: 700;
+  color: #c81e65;
+}
+
+.phone--dark .mini-logo {
+  color: #f472b6;
 }
 
 .brand-mark-phone {
-  width: 30px;
-  height: 30px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -85,155 +100,745 @@
 }
 
 .settings-dot {
-  font-size: 19px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #f6d6e3;
+  background: #fff;
+  color: #c81e65;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+}
+
+.phone--dark .settings-dot {
+  background: #25171f;
+  border-color: #472e3b;
+  color: #f472b6;
+}
+
+.phone-screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.hello-block {
+  margin-bottom: 1px;
 }
 
 .hello {
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 20px;
-  margin-bottom: 13px;
+  font-size: 17px;
+  line-height: 1.15;
 }
 
-.cycle-card {
-  background: #fff;
-  border-radius: 18px;
-  padding: 15px 12px;
+.hello-sub {
+  margin: 2px 0 0;
+  font-size: 10px;
+  color: #7d5a6b;
+}
+
+.phone--dark .hello-sub {
+  color: #d1b8c4;
+}
+
+/* Card Próximo Período (fiel ao NextPeriodHighlightCard) */
+.next-period-card {
+  background: #fce8f0;
+  border: 1px solid #f6d6e3;
+  border-radius: 15px;
+  padding: 10px 11px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  box-shadow: 0 7px 20px #c16b8720;
 }
 
-.cycle-card small {
+.phone--dark .next-period-card {
+  background: #5c1838;
+  border-color: #6e4e5e;
+}
+
+.next-period-card small {
   display: block;
-  font-size: 10px;
-  margin-bottom: 6px;
-}
-
-.cycle-card strong {
-  font-family: var(--font-display);
-  font-size: 25px;
-  display: block;
-}
-
-.cycle-card em {
-  display: inline-block;
-  background: #f3d9fb;
-  color: #79418d;
-  border-radius: 20px;
-  padding: 4px 9px;
   font-size: 9px;
-  font-style: normal;
-  margin-top: 7px;
+  color: #7d5a6b;
+}
+
+.phone--dark .next-period-card small {
+  color: #fce8f0;
+}
+
+.next-period-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: #c81e65;
+  line-height: 1.2;
+}
+
+.phone--dark .next-period-card strong {
+  color: #f472b6;
+}
+
+.next-period-card span {
+  font-size: 9px;
+  color: #7d5a6b;
+}
+
+.phone--dark .next-period-card span {
+  color: #f6d6e3;
+}
+
+.mini-cal-btn {
+  border: 0;
+  border-radius: 11px;
+  background: #fff;
+  color: #c81e65;
+  padding: 6px 8px;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px #c81e6514;
+}
+
+.mini-cal-btn small {
+  font-size: 8px;
+  font-weight: 700;
+  color: inherit;
+}
+
+.phone--dark .mini-cal-btn {
+  background: #25171f;
+  color: #f472b6;
+}
+
+/* Card Ciclo Atual (anel + info) */
+.cycle-card {
+  background: #fff;
+  border: 1px solid #f6d6e3;
+  border-radius: 16px;
+  padding: 11px 10px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  box-shadow: 0 7px 20px #c16b8718;
+}
+
+.phone--dark .cycle-card {
+  background: #25171f;
+  border-color: #472e3b;
 }
 
 .cycle-ring {
-  width: 75px;
-  height: 75px;
-  border: 9px solid #f4d5e0;
-  border-top-color: #e44d83;
-  border-right-color: #e44d83;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
   border-radius: 50%;
+  background: conic-gradient(#a855f7 0deg 165deg, #fce8f0 165deg 360deg);
   display: grid;
   place-items: center;
-  color: #bd3d6d;
 }
 
+.cycle-ring-inner {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.phone--dark .cycle-ring-inner {
+  background: #25171f;
+}
+
+.cycle-ring-inner small,
+.cycle-ring-inner span {
+  font-size: 8px;
+  color: #7d5a6b;
+}
+
+.phone--dark .cycle-ring-inner small,
+.phone--dark .cycle-ring-inner span {
+  color: #d1b8c4;
+}
+
+.cycle-ring-inner strong {
+  font-family: var(--font-display);
+  font-size: 18px;
+  margin: 1px 0;
+}
+
+.cycle-card-meta small {
+  display: block;
+  font-size: 9px;
+  color: #7d5a6b;
+}
+
+.phone--dark .cycle-card-meta small {
+  color: #d1b8c4;
+}
+
+.cycle-card-meta em {
+  display: inline-block;
+  background: #ede4fa;
+  color: #7e22ce;
+  border-radius: 20px;
+  padding: 3px 8px;
+  font-size: 9px;
+  font-weight: 700;
+  font-style: normal;
+  margin: 4px 0;
+}
+
+.cycle-card-meta p {
+  margin: 0;
+  font-size: 9.5px;
+  line-height: 1.3;
+  color: #7d5a6b;
+}
+
+.phone--dark .cycle-card-meta p {
+  color: #d1b8c4;
+}
+
+/* Linha do tempo */
 .phase-track {
-  margin: 22px 0 19px;
+  margin: 4px 0 2px;
 }
 
 .phase-line {
   display: flex;
   justify-content: space-between;
   position: relative;
-  margin: 0 9px 8px;
+  margin: 0 12px 6px;
 }
 
 .phase-line::before {
   content: '';
   position: absolute;
   height: 2px;
-  background: #e99ab5;
+  background: #f0cedc;
   left: 0;
   right: 0;
-  top: 8px;
+  top: 6px;
 }
 
 .phase-line i {
-  width: 17px;
-  height: 17px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  background: #e75c8c;
-  border: 4px solid #ffe6ed;
+  background: #e9b5c8;
+  border: 3px solid #fff5f8;
   z-index: 1;
 }
 
-.phase-line i:nth-child(3) {
-  background: #f4b84e;
+.phone--dark .phase-line i {
+  border-color: #1a1015;
 }
 
-.phase-line i:nth-child(4) {
-  background: #d77a9b;
+.phase-line i.done {
+  background: #e11d62;
+}
+
+.phase-line i.active {
+  background: #a855f7;
+  box-shadow: 0 0 0 3px #a855f733;
 }
 
 .phase-labels {
   display: flex;
   justify-content: space-between;
   font-size: 8px;
-  color: #704459;
+  color: #7d5a6b;
 }
 
+.phone--dark .phase-labels {
+  color: #d1b8c4;
+}
+
+.phase-labels .is-active {
+  font-weight: 800;
+  color: #3a1626;
+}
+
+.phone--dark .phase-labels .is-active {
+  color: #faf0f4;
+}
+
+/* Dica de hoje */
 .tip-card {
-  background: var(--color-bg);
+  width: 100%;
+  border: 1px solid #f6d6e3;
+  background: #fdf1f6;
+  color: inherit;
   border-radius: 14px;
-  padding: 12px;
+  padding: 9px 10px;
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.phone--dark .tip-card {
+  background: #33202b;
+  border-color: #472e3b;
 }
 
 .tip-icon {
   width: 28px;
   height: 28px;
+  flex: 0 0 28px;
   border-radius: 50%;
   background: #fff;
-  color: #df5d8a;
+  color: #f59e0b;
   display: grid;
   place-items: center;
-  font-size: 19px;
+}
+
+.phone--dark .tip-icon {
+  background: #25171f;
+}
+
+.tip-card b {
+  display: block;
+  font-size: 10px;
 }
 
 .tip-card p {
-  margin: 4px 0 0;
-  line-height: 1.35;
+  margin: 2px 0 0;
+  font-size: 9px;
+  line-height: 1.3;
+  color: #7d5a6b;
 }
 
-.phone-tabs {
-  position: absolute;
-  bottom: 13px;
-  left: 15px;
-  right: 15px;
+.phone--dark .tip-card p {
+  color: #d1b8c4;
+}
+
+/* Aba Cuidados */
+.care-hero-mini {
+  border-radius: 16px;
+  padding: 12px;
+  background: linear-gradient(135deg, #a855f7, #c81e65);
+  color: #fff;
   display: flex;
-  justify-content: space-around;
-  border-top: 1px solid #f3dce4;
-  padding-top: 9px;
-  color: var(--color-danger);
+  flex-direction: column;
+  gap: 6px;
 }
 
-.phone-tabs span {
+.care-phase-pill {
+  align-self: flex-start;
+  background: #ffffff30;
+  border-radius: 99px;
+  padding: 2px 8px;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.care-hero-mini strong {
+  font-family: var(--font-display);
+  font-size: 16px;
+}
+
+.care-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.care-progress-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 99px;
+  background: #ffffff40;
+  overflow: hidden;
+}
+
+.care-progress-fill {
+  height: 100%;
+  background: #fff;
+  border-radius: 99px;
+  transition: width 0.2s ease;
+}
+
+.care-checklist {
+  display: grid;
+  gap: 7px;
+}
+
+.care-check-item {
+  width: 100%;
+  border: 1px solid #f6d6e3;
+  background: #fff;
+  color: inherit;
+  border-radius: 12px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+
+.phone--dark .care-check-item {
+  background: #25171f;
+  border-color: #472e3b;
+}
+
+.care-check-item.is-done {
+  opacity: 0.72;
+  text-decoration: line-through;
+}
+
+.care-check-box {
+  width: 16px;
+  height: 16px;
+  border-radius: 5px;
+  border: 1.5px solid #c81e65;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex: 0 0 16px;
+}
+
+.care-check-item.is-done .care-check-box {
+  background: #c81e65;
+}
+
+/* Aba Ciclo */
+.mini-calendar-card {
+  background: #fff;
+  border: 1px solid #f6d6e3;
+  border-radius: 16px;
+  padding: 11px;
+}
+
+.phone--dark .mini-calendar-card {
+  background: #25171f;
+  border-color: #472e3b;
+}
+
+.mini-calendar-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.mini-calendar-head span {
+  font-size: 9px;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: #fce8f0;
+  color: #c81e65;
+  font-weight: 700;
+}
+
+.mini-calendar-weekdays,
+.mini-calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  text-align: center;
+}
+
+.mini-calendar-weekdays {
+  font-size: 8px;
+  color: #7d5a6b;
+  margin-bottom: 5px;
+}
+
+.cal-day {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+.cal-day--menstrual {
+  background: #e11d6229;
+  color: #e11d62;
+}
+
+.cal-day--today {
+  background: #c81e65;
+  color: #fff;
+}
+
+.cal-day--fertile {
+  background: #a855f726;
+  color: #a855f7;
+}
+
+.mini-legend {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 9px;
+  padding-top: 8px;
+  border-top: 1px solid #f6d6e3;
+  font-size: 8px;
+  color: #7d5a6b;
+}
+
+.phone--dark .mini-legend {
+  border-color: #472e3b;
+  color: #d1b8c4;
+}
+
+.mini-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.menstrual {
+  background: #e11d62;
+}
+
+.dot.fertile {
+  background: #a855f7;
+}
+
+.dot.tpm {
+  background: #d97706;
+}
+
+.mini-history-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: #ede4fa;
+  color: #6b21a8;
+  border-radius: 12px;
+  padding: 9px 10px;
+  font-size: 9.5px;
+  font-weight: 700;
+}
+
+/* Aba Lembretes */
+.mini-chips {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.mini-chips span {
+  font-size: 8.5px;
+  padding: 4px 8px;
+  border-radius: 99px;
+  border: 1px solid #f6d6e3;
+  background: #fff;
+  font-weight: 600;
+}
+
+.phone--dark .mini-chips span {
+  background: #25171f;
+  border-color: #472e3b;
+}
+
+.mini-chips .is-selected {
+  background: #c81e65;
+  border-color: #c81e65;
+  color: #fff;
+}
+
+.mini-reminder-list {
+  display: grid;
+  gap: 7px;
+}
+
+.mini-reminder-card {
+  background: #fff;
+  border: 1px solid #f6d6e3;
+  border-radius: 13px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 2px;
+}
+
+.phone--dark .mini-reminder-card {
+  background: #25171f;
+  border-color: #472e3b;
+}
+
+.mini-reminder-card strong {
+  font-size: 10.5px;
+}
+
+.mini-reminder-card small {
+  font-size: 8.5px;
+  color: #7d5a6b;
+}
+
+.phone--dark .mini-reminder-card small {
+  color: #d1b8c4;
+}
+
+.rem-badge {
+  justify-self: start;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 99px;
+}
+
+.rem-badge--med {
+  background: #fce8f0;
+  color: #c81e65;
+}
+
+.rem-badge--exam {
+  background: #ede4fa;
+  color: #7e22ce;
+}
+
+.rem-badge--date {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+/* Aba Config */
+.mini-settings-list {
+  display: grid;
+  gap: 7px;
+}
+
+.mini-setting-row {
+  background: #fff;
+  border: 1px solid #f6d6e3;
+  border-radius: 13px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+  color: inherit;
+}
+
+.phone--dark .mini-setting-row {
+  background: #25171f;
+  border-color: #472e3b;
+}
+
+.mini-setting-btn {
+  width: 100%;
+  cursor: pointer;
+}
+
+.mini-setting-row strong {
+  display: block;
+  font-size: 10.5px;
+}
+
+.mini-setting-row small {
+  font-size: 8.5px;
+  color: #7d5a6b;
+}
+
+.phone--dark .mini-setting-row small {
+  color: #d1b8c4;
+}
+
+.mini-pill-on {
+  font-size: 8.5px;
+  font-weight: 700;
+  padding: 3px 7px;
+  border-radius: 99px;
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.mini-switch {
+  width: 34px;
+  height: 20px;
+  border-radius: 99px;
+  background: #f6d6e3;
+  color: #7d5a6b;
+  display: flex;
+  align-items: center;
+  padding: 0 4px;
+  transition: background-color 0.2s ease;
+}
+
+.mini-switch.is-on {
+  background: #f472b6;
+  color: #3a0b20;
+  justify-content: flex-end;
+}
+
+.shield-ok {
+  color: #22a06b;
+}
+
+/* Bottom bar de 5 abas reais */
+.phone-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-top: 1px solid #f3dce4;
+  padding-top: 7px;
+  margin-top: 8px;
+}
+
+.phone--dark .phone-tabs {
+  border-color: #472e3b;
+}
+
+.phone-tab {
+  border: 0;
+  background: transparent;
   display: grid;
   justify-items: center;
-  font-size: 18px;
+  gap: 2px;
+  padding: 3px 0;
+  color: #7d5a6b;
+  cursor: pointer;
+  border-radius: 10px;
 }
 
-.phone-tabs small {
-  font-size: 8px;
-  color: #71475b;
+.phone--dark .phone-tab {
+  color: #d1b8c4;
 }
 
+.phone-tab.is-selected {
+  color: #c81e65;
+  font-weight: 700;
+}
+
+.phone--dark .phone-tab.is-selected {
+  color: #f472b6;
+}
+
+.phone-tab small {
+  font-size: 7.5px;
+}
+
+/* Cards flutuantes */
 .floating-card {
   position: absolute;
   z-index: 3;
@@ -245,19 +850,19 @@
 }
 
 .prediction {
-  right: -3px;
-  top: 145px;
-  padding: 16px;
+  right: -8px;
+  top: 120px;
+  padding: 13px 15px;
   display: flex;
-  gap: 12px;
+  gap: 11px;
   align-items: center;
-  transform: rotate(-5deg);
+  transform: rotate(-4deg);
 }
 
 .float-icon {
-  width: 43px;
-  height: 43px;
-  border-radius: 13px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
   background: #ffe5ed;
   color: #d84e7e;
   display: grid;
@@ -271,32 +876,33 @@
 
 .prediction b {
   font-family: var(--font-display);
-  font-size: 18px;
+  font-size: 14px;
 }
 
 .reminder {
-  right: 0;
-  bottom: 62px;
-  width: 190px;
-  padding: 16px;
+  right: -4px;
+  bottom: 42px;
+  width: 196px;
+  padding: 14px;
   transform: rotate(3deg);
 }
 
 .reminder .lotus {
-  font-size: 26px;
+  font-size: 22px;
   color: #dc5c87;
   display: block;
 }
 
 .reminder b {
   display: block;
-  margin: 4px 0;
+  font-size: 13px;
+  margin: 3px 0;
 }
 
 .reminder p {
-  font-size: 12px;
-  line-height: 1.5;
-  margin-bottom: 8px;
+  font-size: 11px;
+  line-height: 1.45;
+  margin-bottom: 6px;
 }
 
 .reminder svg {
@@ -336,7 +942,7 @@
 
 @media (max-width: 800px) {
   .phone-scene {
-    height: 520px;
+    height: 540px;
     margin-top: 8px;
   }
 
@@ -349,37 +955,37 @@
 
   .prediction {
     right: 0;
-    top: 125px;
+    top: 105px;
   }
 
   .reminder {
     right: 0;
-    bottom: 40px;
+    bottom: 24px;
   }
 }
 
 @media (max-width: 480px) {
   .phone-scene {
-    height: 465px;
+    height: 495px;
     transform: scale(0.88);
     transform-origin: top center;
-    margin-bottom: -45px;
+    margin-bottom: -40px;
   }
 
   .phone {
-    transform: rotate(4deg) scale(0.92);
+    transform: rotate(3deg) scale(0.92);
   }
 
   .prediction {
     right: -8px;
-    top: 110px;
-    transform: scale(0.82) rotate(-5deg);
+    top: 90px;
+    transform: scale(0.82) rotate(-4deg);
     transform-origin: right top;
   }
 
   .reminder {
     right: -8px;
-    bottom: 28px;
+    bottom: 18px;
     transform: scale(0.84) rotate(3deg);
     transform-origin: right bottom;
   }

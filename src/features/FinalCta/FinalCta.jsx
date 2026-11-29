@@ -1,6 +1,6 @@
-import { ArrowRight, Flower2 } from 'lucide-react';
+import { ArrowRight, Flower2, Mail } from 'lucide-react';
 import Button from '../../components/Button/Button.jsx';
-import { links } from '../../data/site.js';
+import { appSpecs, links } from '../../data/site.js';
 import './FinalCta.css';
 
 export default function FinalCta() {
@@ -14,15 +14,29 @@ export default function FinalCta() {
         <h2 id="final-title">
           Seu ciclo. Seu tempo. <span>Seu cuidado.</span>
         </h2>
-        <p>Conheça o Ela+ e dê mais espaço ao autocuidado na sua rotina.</p>
+        <p>
+          Construído para Android em Kotlin e Jetpack Compose com Clean Architecture,
+          Room criptografado e foco total no bem-estar feminino.
+        </p>
 
-        <Button href={links.project} target="_blank" variant="light" iconRight={ArrowRight}>
-          Conheça o projeto
-        </Button>
+        <ul className="final-specs" aria-label="Especificações do aplicativo">
+          {appSpecs.map((spec) => (
+            <li key={spec}>{spec}</li>
+          ))}
+        </ul>
+
+        <div className="final-actions">
+          <Button href={links.project} target="_blank" variant="light" iconRight={ArrowRight}>
+            Ver projeto no GitHub
+          </Button>
+          <Button href={links.feedbackEmail} variant="ghost-light" iconLeft={Mail}>
+            Enviar feedback
+          </Button>
+        </div>
 
         <small>
-          O Ela+ é uma ferramenta de acompanhamento e informação, não substitui
-          orientação profissional de saúde.
+          O Ela+ é uma ferramenta de acompanhamento e organização pessoal; não
+          substitui orientação profissional de saúde.
         </small>
       </div>
     </section>

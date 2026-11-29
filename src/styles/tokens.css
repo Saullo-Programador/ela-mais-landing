@@ -4,11 +4,12 @@
   /* Tipografia */
   --font-display: 'Agrave Pro', serif;
   --font-body: 'Agrave Pro', sans-serif;
-
-  /* Cores da marca */
+  /* Cores da marca (alinhadas à identidade Blush / Berry / Plum do app) */
   --color-primary: #852e52;
   --color-primary-dark: #762b49;
   --color-primary-light: #e15c86;
+  --color-berry: #c81e65;
+  --color-lavender: #9d4edd;
   --color-accent: #d94e80;
   --color-accent-soft: #e44d83;
   --color-bg: #fff8f7;
@@ -22,6 +23,13 @@
   --color-border: #f8e4e9;
   --color-border-soft: #f7e1e8;
   --color-danger: #c33e70;
+
+  /* Cores das fases (idênticas ao app Ela+) */
+  --phase-menstrual: #e11d62;
+  --phase-follicular: #a855f7;
+  --phase-ovulation: #f59e0b;
+  --phase-luteal: #ec4899;
+  --phase-tpm: #d97706;
 
   /* Estados e acessibilidade */
   --color-focus: #a32e5c;

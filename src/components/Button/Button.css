@@ -43,6 +43,14 @@
   padding: 12px 24px;
 }
 
+.btn--ghost-light {
+  background: #ffffff1a;
+  color: #fff;
+  border: 1.5px solid #ffffff66;
+  min-height: 50px;
+  padding: 12px 24px;
+}
+
 .btn--small {
   padding: 8px 14px;
   font-size: 12px;

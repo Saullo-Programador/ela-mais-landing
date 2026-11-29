@@ -2,7 +2,7 @@
   background: linear-gradient(120deg, #7c2b4b, #a43d65);
   color: #fff;
   text-align: center;
-  padding: 70px 0 62px;
+  padding: 76px 0 66px;
 }
 
 .final-inner {
@@ -35,13 +35,42 @@
 .final-cta p {
   color: #f9dce6;
   font-size: 16px;
-  margin-bottom: 24px;
+  max-width: 600px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.final-specs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.final-specs li {
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff4f7;
+  background: #ffffff1f;
+  border: 1px solid #ffffff30;
+  border-radius: 99px;
+  padding: 6px 14px;
+}
+
+.final-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 .final-cta small {
   font-size: 12px;
   color: #ffe3ec;
-  margin-top: 25px;
+  margin-top: 26px;
+  max-width: 560px;
+  line-height: 1.5;
 }
 
 @media (max-width: 480px) {
@@ -56,6 +85,11 @@
   .final-cta p {
     font-size: 14px;
     line-height: 1.6;
+  }
+
+  .final-actions {
+    width: 100%;
+    max-width: 340px;
   }
 
   .final-cta small {

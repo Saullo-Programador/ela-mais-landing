@@ -23,9 +23,17 @@
   color: #d84d7d;
 }
 
-.footer-inner > span {
-  font-size: 11px;
+.footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
   color: var(--color-text-subtle);
+}
+
+.footer-meta a:hover {
+  color: var(--color-link-active);
+  text-decoration: underline;
 }
 
 @media (max-width: 800px) {
@@ -35,7 +43,8 @@
     text-align: center;
   }
 
-  .footer-inner > span {
+  .footer-meta {
     width: 100%;
+    justify-content: center;
   }
 }

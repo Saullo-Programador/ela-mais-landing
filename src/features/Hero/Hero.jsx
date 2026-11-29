@@ -9,7 +9,7 @@ export default function Hero() {
       <div className="hero-copy">
         <div className="eyebrow">
           <Heart size={16} aria-hidden="true" />
-          CUIDADO QUE ACOMPANHA VOCÊ
+          APP ANDROID DE SAÚDE FEMININA E AUTOCUIDADO
         </div>
 
         <h1 id="hero-title">
@@ -19,8 +19,9 @@ export default function Hero() {
         </h1>
 
         <p className="hero-description">
-          Acompanhe as fases do seu ciclo menstrual, receba lembretes e descubra
-          formas de cuidar do seu bem-estar em cada fase.
+          Previsão inteligente baseada no seu histórico, calendário completo das fases,
+          checklist diário de autocuidado, lembretes de saúde e dados criptografados
+          no seu celular.
         </p>
 
         <div className="hero-actions">
@@ -30,7 +31,7 @@ export default function Hero() {
             iconRight={ArrowRight}
             variant="primary"
           >
-            Descubra o Ela+
+            Conhecer o Ela+
           </Button>
 
           <Button href="#funcionalidades" variant="outline" iconLeft={Play}>
@@ -40,7 +41,7 @@ export default function Hero() {
 
         <div className="hero-note">
           <span aria-hidden="true" />
-          Seu ciclo, no seu ritmo. Mais informação, mais cuidado.
+          Interaja com o celular ao lado para navegar pelas 5 abas reais do app.
           <span aria-hidden="true" />
         </div>
       </div>

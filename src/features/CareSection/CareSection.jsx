@@ -18,10 +18,10 @@ export default function CareSection() {
       <div className="care-copy">
         <SectionHeading
           id="care-title"
-          kicker="CUIDADO E CONFIANÇA"
+          kicker="PRIVACIDADE E SEGURANÇA"
           icon={ShieldCheck}
-          title="Seu bem-estar merece atenção."
-          description="O Ela+ foi pensado para apoiar você no acompanhamento do ciclo e na organização da rotina de autocuidado."
+          title="Seus dados são seus. Protegidos de ponta a ponta."
+          description="O Ela+ combina banco local criptografado no Android com controles transparentes para você decidir o que guardar, sincronizar ou compartilhar."
         />
 
         <ul className="care-points">
@@ -34,8 +34,8 @@ export default function CareSection() {
         </ul>
 
         <p className="care-note">
-          Esta página é informativa: não coleta dados de saúde nem substitui
-          orientação profissional.
+          Esta página é apenas informativa: não utiliza cookies de rastreamento,
+          não coleta dados de saúde e não substitui orientação médica.
         </p>
       </div>
     </section>

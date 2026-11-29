@@ -1,5 +1,6 @@
 import { Heart } from 'lucide-react';
 import Logo from '../Logo/Logo.jsx';
+import { links } from '../../data/site.js';
 import './Footer.css';
 
 export default function Footer() {
@@ -11,7 +12,15 @@ export default function Footer() {
           Feito com carinho para acompanhar você.
           <Heart size={14} fill="currentColor" aria-hidden="true" />
         </p>
-        <span>© {new Date().getFullYear()} Ela+. Todos os direitos reservados.</span>
+        <div className="footer-meta">
+          <a href={links.project} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <span aria-hidden="true">•</span>
+          <a href={links.feedbackEmail}>Contato</a>
+          <span aria-hidden="true">•</span>
+          <span>© {new Date().getFullYear()} Ela+</span>
+        </div>
       </div>
     </footer>
   );
