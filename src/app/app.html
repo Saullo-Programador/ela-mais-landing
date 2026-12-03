@@ -1,0 +1,22 @@
+<div class="site-shell" id="inicio">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <app-header></app-header>
+
+  <main id="conteudo" tabindex="-1">
+    <app-hero></app-hero>
+    <app-feature-strip></app-feature-strip>
+    <app-phase-explorer></app-phase-explorer>
+    <app-how-it-works></app-how-it-works>
+    <app-care-section></app-care-section>
+    <app-faq-section></app-faq-section>
+    <app-final-cta (feedback)="openFeedback()"></app-final-cta>
+  </main>
+
+  <app-footer (feedback)="openFeedback()"></app-footer>
+
+  <app-feedback-dialog
+    [open]="feedbackOpen()"
+    (closed)="closeFeedback()"
+  ></app-feedback-dialog>
+</div>

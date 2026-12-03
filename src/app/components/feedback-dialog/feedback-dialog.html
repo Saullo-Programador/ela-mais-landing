@@ -1,0 +1,159 @@
+<dialog
+  #dialog
+  class="feedback-dialog"
+  tabindex="-1"
+  aria-labelledby="feedback-title"
+  aria-describedby="feedback-description"
+  (close)="handleClose()"
+  (click)="handleBackdropClick($event)"
+  (keydown.escape)="close()"
+>
+  <div class="feedback-dialog__panel">
+    <button
+      type="button"
+      class="feedback-dialog__close"
+      (click)="close()"
+      aria-label="Fechar formulário de feedback"
+    >
+      <app-icon name="x" [size]="20" />
+    </button>
+
+    @if (form.status() === 'success') {
+      <div class="feedback-dialog__state">
+        <span class="feedback-dialog__icon">
+          <app-icon name="checkCircle2" [size]="26" />
+        </span>
+        <h2 id="feedback-title">
+          {{ form.delivery() === 'email' ? 'E-mail preparado!' : 'Feedback enviado!' }}
+        </h2>
+        <p id="feedback-description">
+          @if (form.delivery() === 'email') {
+            Sua mensagem já está pronta no aplicativo de e-mail. Confirme o envio por lá.
+          } @else {
+            Muito obrigada por compartilhar. Sua mensagem chegou até nós.
+          }
+        </p>
+        <button app-button type="button" variant="primary" (click)="close()">
+          Fechar
+        </button>
+      </div>
+    } @else {
+      <div class="feedback-dialog__heading">
+        <span class="feedback-dialog__icon">
+          <app-icon name="messageSquareText" [size]="24" />
+        </span>
+        <div>
+          <h2 id="feedback-title">Envie seu feedback</h2>
+          <p id="feedback-description">
+            Conte como foi sua experiência com o Ela+. Cada sugestão ajuda.
+          </p>
+          <p class="feedback-dialog__subject">
+            Assunto: <strong>{{ subject }}</strong>
+          </p>
+        </div>
+      </div>
+
+      <form class="feedback-form" (submit)="handleSubmit($event)" novalidate>
+        <div class="feedback-field">
+          <label for="feedback-name">Seu nome</label>
+          <input
+            id="feedback-name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            maxlength="80"
+            placeholder="Como podemos chamar você?"
+            [value]="form.values().name"
+            (input)="update('name', $event)"
+            [attr.aria-invalid]="form.errors().name ? 'true' : null"
+            [attr.aria-describedby]="form.errors().name ? 'feedback-name-error' : null"
+          />
+          @if (form.errors().name) {
+            <span class="feedback-field__error" id="feedback-name-error" role="alert">
+              {{ form.errors().name }}
+            </span>
+          }
+        </div>
+
+        <div class="feedback-field">
+          <label for="feedback-email">Seu e-mail</label>
+          <input
+            id="feedback-email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            maxlength="254"
+            placeholder="voce@exemplo.com"
+            [value]="form.values().email"
+            (input)="update('email', $event)"
+            [attr.aria-invalid]="form.errors().email ? 'true' : null"
+            [attr.aria-describedby]="form.errors().email ? 'feedback-email-error' : null"
+          />
+          @if (form.errors().email) {
+            <span class="feedback-field__error" id="feedback-email-error" role="alert">
+              {{ form.errors().email }}
+            </span>
+          }
+        </div>
+
+        <div class="feedback-field">
+          <div class="feedback-field__label-row">
+            <label for="feedback-message">Sua mensagem</label>
+            <span class="feedback-field__counter" aria-hidden="true">
+              {{ form.values().message.length }}/{{ maxLength }}
+            </span>
+          </div>
+          <textarea
+            id="feedback-message"
+            name="message"
+            rows="5"
+            maxlength="1000"
+            placeholder="O que você gostou? O que podemos melhorar?"
+            [value]="form.values().message"
+            (input)="update('message', $event)"
+            [attr.aria-invalid]="form.errors().message ? 'true' : null"
+            [attr.aria-describedby]="
+              form.errors().message ? 'feedback-message-error' : 'feedback-message-hint'
+            "
+          ></textarea>
+          @if (form.errors().message) {
+            <span class="feedback-field__error" id="feedback-message-error" role="alert">
+              {{ form.errors().message }}
+            </span>
+          } @else {
+            <span class="feedback-field__hint" id="feedback-message-hint">
+              Mínimo de 10 caracteres.
+            </span>
+          }
+        </div>
+
+        @if (form.status() === 'error' && form.submitError()) {
+          <p class="feedback-form__submit-error" role="alert">
+            {{ form.submitError() }}
+          </p>
+        }
+
+        @if (!feedbackService.isEnabled) {
+          <p class="feedback-form__note">
+            Sem integração configurada, o envio abre seu e-mail com a mensagem pronta.
+          </p>
+        }
+
+        <div class="feedback-form__actions">
+          <button app-button type="button" variant="outline" (click)="close()">
+            Cancelar
+          </button>
+          <button
+            app-button
+            type="submit"
+            variant="primary"
+            iconLeft="send"
+            [loading]="form.status() === 'submitting'"
+          >
+            Enviar feedback
+          </button>
+        </div>
+      </form>
+    }
+  </div>
+</dialog>

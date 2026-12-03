@@ -1,0 +1,28 @@
+<section
+  class="feature-section"
+  id="funcionalidades"
+  aria-labelledby="features-title"
+>
+  <div class="container">
+    <app-section-heading
+      id="features-title"
+      kicker="FUNCIONALIDADES"
+      description="Tudo o que você precisa para acompanhar seu ciclo com mais cuidado."
+      align="center"
+      class="feature-section-header"
+    >
+      Funcionalidades
+    </app-section-heading>
+
+    <ul class="feature-strip">
+      @for (feature of features; track feature.title) {
+        <li
+          app-feature-card
+          [icon]="feature.icon"
+          [title]="feature.title"
+          [text]="feature.text"
+        ></li>
+      }
+    </ul>
+  </div>
+</section>

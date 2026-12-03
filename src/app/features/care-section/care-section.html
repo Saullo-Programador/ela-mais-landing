@@ -1,0 +1,39 @@
+<section
+  class="care-section container"
+  id="privacidade"
+  aria-labelledby="care-title"
+>
+  <div class="care-art" aria-hidden="true">
+    <div class="care-circle">
+      <app-icon name="heart" [size]="76" [strokeWidth]="1.2" />
+      <span>+</span>
+    </div>
+    <div class="sparkle s1">✦</div>
+    <div class="sparkle s2">✧</div>
+  </div>
+
+  <div class="care-copy">
+    <app-section-heading
+      id="care-title"
+      kicker="PRIVACIDADE E SEGURANÇA"
+      icon="shieldCheck"
+      description="O Ela+ combina banco local criptografado no Android com controles transparentes para você decidir o que guardar, sincronizar ou compartilhar."
+    >
+      Seus dados são seus. Protegidos de ponta a ponta.
+    </app-section-heading>
+
+    <ul class="care-points">
+      @for (point of carePoints; track point) {
+        <li>
+          <app-icon name="check" [size]="16" />
+          {{ point }}
+        </li>
+      }
+    </ul>
+
+    <p class="care-note">
+      Esta página é apenas informativa: não utiliza cookies de rastreamento,
+      não coleta dados de saúde e não substitui orientação médica.
+    </p>
+  </div>
+</section>

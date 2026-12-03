@@ -1,0 +1,16 @@
+<footer class="footer">
+  <div class="container footer-inner">
+    <app-logo variant="footer"></app-logo>
+    <p>
+      Feito com carinho para acompanhar você.
+      <app-icon name="heart" [size]="14" class="footer-heart" />
+    </p>
+    <div class="footer-meta">
+      <a [href]="links.project" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <span aria-hidden="true">•</span>
+      <button type="button" (click)="feedback.emit()">Enviar feedback</button>
+      <span aria-hidden="true">•</span>
+      <span>© {{ year }} Ela+</span>
+    </div>
+  </div>
+</footer>

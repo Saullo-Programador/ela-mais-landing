@@ -1,64 +1,93 @@
 # Ela+ — Landing Page
 
-Landing page responsiva em React + Vite, com identidade visual em tons de rosa, vinho e off-white.
+Landing page responsiva em **Angular 22**, com identidade visual em tons de rosa,
+vinho e off-white. A interface preserva o conteúdo e o comportamento da versão
+anterior, agora com componentes standalone, signals e build pelo Angular CLI.
 
 ## Requisitos
 
-- Node.js 18 ou superior
+- Node.js `^22.22.3`, `^24.15.0` ou `>=26.0.0`
 - npm
 
 ## Scripts
 
 ```bash
-npm install       # instalar dependências
-npm run dev       # servidor de desenvolvimento
-npm run build     # build de produção (gera dist/)
-npm run preview   # serve o build localmente
-npm run lint      # análise estática (ESLint)
-npm run check     # lint + build
+npm install         # instalar dependências
+npm start           # servidor de desenvolvimento (http://localhost:4200)
+npm run dev         # alias para npm start
+npm run build       # build de produção
+npm test            # testes unitários (Vitest + jsdom)
+npm run test:watch  # testes em modo watch
+npm run test:coverage
+npm run lint        # ESLint para TypeScript e templates Angular
+npm run check       # lint + testes + build
+npm run ci          # lint + testes com cobertura + auditoria + build
+```
+
+O build de produção é gravado em `dist/ela-mais-landing/browser/`. Para servir o
+resultado localmente, use qualquer servidor estático, por exemplo:
+
+```bash
+npx http-server dist/ela-mais-landing/browser
 ```
 
 ## Estrutura
 
 ```text
 src/
-├── app/                  # composição da página (App.jsx + estilos do shell)
-├── assets/               # imagens otimizadas usadas pela interface
-├── components/           # UI reutilizável (Button, Logo, Header, Footer, ...)
-├── data/                 # conteúdo e links (features, steps, navegação)
-├── features/             # seções da landing (Hero, FeatureStrip, ...)
-├── hooks/                # lógica reutilizável (useActiveSection, useFeedbackForm)
-├── services/             # integrações externas (envio de feedback)
-├── styles/               # tokens de design e reset/base global
-└── utils/                # helpers puros (cx)
-.github/workflows/        # CI/CD: qualidade, segurança e deploy
-vitest.config.js          # configuração dos testes (jsdom + cobertura)
+├── app/
+│   ├── app.ts                 # composição da página e estado do modal
+│   ├── app.html               # shell, seções, skip link e diálogo
+│   ├── app.config.ts          # configuração da aplicação
+│   ├── components/            # Button, Logo, Header, Footer, cards, modal...
+│   ├── data/site.ts           # conteúdo, features, fases, FAQs e links
+│   ├── features/              # Hero, FeatureStrip, PhaseExplorer, CTA...
+│   └── services/              # envio e validação do feedback
+├── assets/                    # imagens otimizadas usadas pela interface
+├── environments/environment.ts # gerado no build por scripts/set-env.mjs
+├── styles/                    # tokens de design e reset/base global
+├── styles.css                 # importa os estilos globais de componentes/seções
+├── index.html                 # documento raiz (metadados e fontes)
+├── main.ts                    # bootstrap da aplicação
+└── test-setup.ts              # polyfill do <dialog> para jsdom
+public/                        # favicon, headers Netlify/Cloudflare
+scripts/set-env.mjs            # injeta FEEDBACK_ENDPOINT no ambiente compilado
+angular.json                   # build, serve e testes do Angular CLI
+eslint.config.js               # ESLint plano com angular-eslint
 ```
 
-Cada componente/seção mantém seu CSS junto do JSX. `styles/tokens.css` concentra as
-cores e fontes; `styles/global.css` contém apenas reset, base e utilitários de layout.
-O conteúdo textual e os links ficam em `data/site.js`, evitando duplicação entre
-seções.
+Os componentes são standalone e usam `input()`, `output()`, `signal()`,
+`computed()` e `effect()`. O projeto é **zoneless** (sem `zone.js`). Cada
+componente/seção mantém seu CSS em arquivo próprio, mas todos são importados por
+`src/styles.css` como CSS global — isso preserva os seletores e o visual da versão
+anterior sem depender de encapsulamento de view.
 
-`vite.config.js` habilita o plugin oficial do React (Fast Refresh). O ESLint usa
-configuração plana em `eslint.config.js`.
+Conteúdo textual, fases do ciclo e links ficam em `src/app/data/site.ts`. Os ícones
+são SVGs locais em `src/app/components/icon/`, sem dependência de bibliotecas de
+ícones e sem estilos inline.
 
 ## Acessibilidade e segurança
 
 - Navegação com `aria-current`, menu com `aria-expanded`/`aria-controls`, fechamento
   por `Esc`/clique fora e link "pular para o conteúdo".
-- Mockup do celular exposto como imagem com descrição; ícones decorativos com
+- Mockup do celular com região interativa descrita; ícones decorativos com
   `aria-hidden`. Contraste de textos pequenos ajustado para WCAG AA.
 - Respeito a `prefers-reduced-motion` e estados `:focus-visible`.
 - Links externos com `rel="noopener noreferrer"`.
-- O modal de feedback usa `<dialog>` nativo (Esc, foco preso e retorno ao botão que abriu),
-  `aria-invalid`/`role="alert"` nos erros e estados de envio anunciados.
+- O modal de feedback usa `<dialog>` nativo (Esc, foco preso e retorno ao botão que
+  abriu), `aria-invalid`/`role="alert"` nos erros e estados de envio anunciados.
+- Interpolação do Angular escapa o conteúdo digitado; não há `innerHTML` com dados
+  do visitante. O único HTML confiável é o conjunto estático de ícones.
 - Sem cookies ou armazenamento: o feedback vai direto para o serviço de formulário
   configurado; sem configuração, o visitante confirma o envio no próprio e-mail.
 - Headers defensivos e CSP: `public/_headers` para Netlify/Cloudflare Pages e
   `vercel.json` para Vercel. Mantenha os dois sincronizados se mudar o CSP.
-- Fonte Agrave Pro é carregada do Google Fonts; se quiser eliminar esse terceiro,
-  hospede a fonte localmente e remova os `<link>` de `index.html` e a regra de CSP.
+- O build desativa o CSS crítico inline (`inlineCritical: false`) e a inlining de
+  fontes para manter `script-src 'self'` e `style-src 'self'` funcionando sem
+  `'unsafe-inline'`.
+- A fonte Agrave Pro é carregada do Google Fonts; se quiser eliminar esse terceiro,
+  hospede a fonte localmente e remova os `<link>` de `src/index.html` e as regras de
+  CSP correspondentes.
 
 ## Feedback
 
@@ -75,11 +104,12 @@ Não é preciso criar backend: use um serviço de formulário.
 2. Copie `.env.example` para `.env` e preencha:
 
    ```env
-   VITE_FEEDBACK_ENDPOINT=https://formspree.io/f/SEU_FORM_ID
+   FEEDBACK_ENDPOINT=https://formspree.io/f/SEU_FORM_ID
    ```
 
-3. Reinicie `npm run dev` (ou faça um novo deploy). O `VITE_` expõe a URL no bundle,
-   por isso **nunca coloque tokens ou segredos** nela.
+3. Rode `npm start` (ou faça um novo deploy). O script `set-env.mjs` gera
+   `src/environments/environment.ts` em tempo de build; o valor fica embutido no
+   JavaScript, então **nunca coloque tokens ou segredos** nele.
 4. O serviço recebe um POST `application/json`:
 
    ```json
@@ -105,7 +135,8 @@ confirmação na primeira vez) e `https://api.web3forms.com/submit` (precisa de
 
 O formulário continua aparecendo. Ao enviar, o site abre o aplicativo de e-mail com
 assunto `feedbackEla+`, nome, e-mail e mensagem já preenchidos — o visitante só
-confirma o envio. O endereço vem de `links.feedbackEmail` em `src/data/site.js`.
+confirma o envio. O endereço vem de `links.feedbackEmail` em
+`src/app/data/site.ts`.
 
 Validação: nome com 2 a 80 caracteres, e-mail válido e mensagem de 10 a 1000
 caracteres. A requisição tem timeout de 10 segundos e pode ser cancelada ao fechar
@@ -113,21 +144,21 @@ o modal.
 
 ## Personalização
 
-- Textos, features e links: `src/data/site.js`
-- Endpoint do feedback: arquivo `.env` (variável `VITE_FEEDBACK_ENDPOINT`)
+- Textos, features e links: `src/app/data/site.ts`
+- Endpoint do feedback: arquivo `.env` (variável `FEEDBACK_ENDPOINT`)
 - Cores e tipografia: `src/styles/tokens.css`
-- Conteúdo das seções: `src/features/*/`
-- Cabeçalho, rodapé e botões: `src/components/`
-- Metadados e fontes: `index.html`
+- Conteúdo das seções: `src/app/features/*/`
+- Cabeçalho, rodapé, botões e ícones: `src/app/components/`
+- Metadados e fontes: `src/index.html`
 - Favicon: `public/favicon.svg`
 
-O mockup do celular é ilustrativo e foi construído em CSS/React; substitua-o por
+O mockup do celular é ilustrativo e foi construído em CSS/Angular; substitua-o por
 capturas reais quando estiverem disponíveis. O logo em `src/assets/` é uma versão
 otimizada (128 px) do arquivo original; as versões em alta resolução continuam no
 histórico do Git caso sejam necessárias.
 
 O botão principal aponta para o repositório do projeto. Troque `links.project` em
-`src/data/site.js` pelo endereço da loja quando o app for publicado.
+`src/app/data/site.ts` pelo endereço da loja quando o app for publicado.
 
 ## CI/CD e branches
 
@@ -143,13 +174,14 @@ Modelo adotado (padrão de equipe):
 
 Etapas do pipeline:
 
-1. **Qualidade**: `npm ci`, ESLint, Vitest com cobertura e build de produção. O
+1. **Qualidade**: `npm ci`, ESLint, testes com cobertura e build de produção. O
    `dist/` validado também é salvo como artefato para inspeção.
 2. **Segurança**: `npm audit --audit-level=high`, varredura de segredos no
    histórico (Gitleaks) e análise estática CodeQL (JavaScript/TypeScript).
 3. **Deploy**: feito pela própria Vercel (Git integration), usando `vercel.json`
-   (framework Vite, `dist/` e headers de segurança). Não há CLI nem tokens de
-   deploy no GitHub Actions — evite configurar os dois ao mesmo tempo.
+   (framework Angular, saída em `dist/ela-mais-landing/browser` e headers de
+   segurança). Não há CLI nem tokens de deploy no GitHub Actions — evite configurar
+   os dois ao mesmo tempo.
 
 A Vercel não lê `public/_headers`; os mesmos headers de segurança estão em
 `vercel.json`. Se alterar o CSP, atualize **os dois** arquivos.
@@ -162,16 +194,16 @@ Configuração das variáveis:
 | Vercel → Environment Variables (Production) | `FEEDBACK_ENDPOINT` | A mesma URL, usada no build que vai ao ar |
 
 O nome antigo `VITE_FEEDBACK_ENDPOINT` continua funcionando como fallback, mas use
-`FEEDBACK_ENDPOINT` nos lugares novos. Em `vite.config.js`, `envPrefix` inclui esse
-nome para o Vite injetá-lo no cliente; sem isso o formulário cairia no fallback de
-e-mail.
+`FEEDBACK_ENDPOINT` nos lugares novos. O valor é lido por `scripts/set-env.mjs` e
+gravado em `src/environments/environment.ts` antes do build; sem isso o formulário
+cairia no fallback de e-mail.
 
 O `.env` local é ignorado pelo Git; por isso a URL precisa existir nesses dois
 lugares para o envio direto funcionar tanto no CI quanto na produção.
 
 Como o nome não tem prefixo público, a Vercel aceita criar `FEEDBACK_ENDPOINT` como
-**Config** ou **Secret**. Mesmo assim, **o valor continua público no bundle**: o Vite
-precisa embuti-lo no JavaScript para o navegador fazer a requisição. Não coloque
+**Config** ou **Secret**. Mesmo assim, **o valor continua público no bundle**: ele
+precisa ser embutido no JavaScript para o navegador fazer a requisição. Não coloque
 tokens ou chaves privadas nele. Marque o ambiente **Production** e faça um
 **Redeploy** — variáveis são lidas no build, então mudanças não afetam deploys
 antigos.
@@ -183,3 +215,6 @@ check como condição para promover o deploy.
 
 Localmente, `npm run ci` reproduz lint + testes com cobertura + auditoria + build.
 O Dependabot atualiza dependências e actions semanalmente via PR.
+
+Para verificar a segurança do site publicado, siga o passo a passo em
+[`docs/SECURITY-CHECKLIST.md`](docs/SECURITY-CHECKLIST.md).

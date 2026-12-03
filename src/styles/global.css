@@ -47,6 +47,17 @@ svg {
   display: block;
 }
 
+app-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+app-section-heading {
+  display: block;
+}
+
 ul,
 ol {
   margin: 0;

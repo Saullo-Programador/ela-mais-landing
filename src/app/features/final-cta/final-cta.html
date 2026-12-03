@@ -1,0 +1,48 @@
+<section class="final-cta" id="conheca" aria-labelledby="final-title">
+  <div class="container final-inner">
+    <div class="final-flower" aria-hidden="true">
+      <app-icon name="flower2" [size]="38" />
+    </div>
+
+    <h2 id="final-title">
+      Seu ciclo. Seu tempo. <span>Seu cuidado.</span>
+    </h2>
+    <p>
+      Construído para Android em Kotlin e Jetpack Compose com Clean Architecture,
+      Room criptografado e foco total no bem-estar feminino.
+    </p>
+
+    <ul class="final-specs" aria-label="Especificações do aplicativo">
+      @for (spec of appSpecs; track spec) {
+        <li>{{ spec }}</li>
+      }
+    </ul>
+
+    <div class="final-actions">
+      <a
+        app-button
+        [href]="links.project"
+        target="_blank"
+        rel="noopener noreferrer"
+        variant="light"
+        iconRight="arrowRight"
+      >
+        Ver projeto no GitHub
+      </a>
+      <button
+        app-button
+        type="button"
+        variant="ghost-light"
+        iconLeft="messageSquareText"
+        (click)="feedback.emit()"
+      >
+        Enviar feedback
+      </button>
+    </div>
+
+    <small>
+      O Ela+ é uma ferramenta de acompanhamento e organização pessoal; não
+      substitui orientação profissional de saúde.
+    </small>
+  </div>
+</section>
