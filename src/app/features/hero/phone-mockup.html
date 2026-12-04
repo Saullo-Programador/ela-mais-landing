@@ -1,0 +1,302 @@
+<div class="phone-scene">
+  <div class="glow-orb" aria-hidden="true"></div>
+
+  <div
+    class="phone"
+    [class.phone--dark]="darkPreview()"
+    role="region"
+    aria-label="Prévia interativa do aplicativo Ela+ com as 5 abas principais"
+  >
+    <div class="phone-notch" aria-hidden="true"></div>
+
+    <div class="phone-status" aria-hidden="true">
+      <span>9:41</span>
+      <span>5G • 94%</span>
+    </div>
+
+    <div class="phone-header">
+      <span class="mini-logo">
+        <span class="brand-mark-phone">
+          <img src="assets/logo-ela-mais.png" alt="" width="28" height="28" />
+        </span>
+        Ela+
+      </span>
+      <button
+        type="button"
+        class="settings-dot"
+        aria-label="Abrir aba de configurações no mockup"
+        (click)="selectTab('settings')"
+      >
+        <app-icon name="settings" [size]="14" />
+      </button>
+    </div>
+
+    <div class="phone-screen">
+      @if (activeTab() === 'home') {
+        <div class="hello-block">
+          <div class="hello">Painel 👋</div>
+          <p class="hello-sub">Cuide de você em todas as fases!</p>
+        </div>
+
+        <div class="next-period-card">
+          <div>
+            <small>Seu próximo período</small>
+            <strong>em 16 dias</strong>
+            <span>Prev. 14/12</span>
+          </div>
+          <button
+            type="button"
+            class="mini-cal-btn"
+            (click)="selectTab('cycle')"
+          >
+            <app-icon name="calendarDays" [size]="15" />
+            <small>Calendário</small>
+          </button>
+        </div>
+
+        <div class="cycle-card">
+          <div class="cycle-ring" aria-hidden="true">
+            <div class="cycle-ring-inner">
+              <small>Dia</small>
+              <strong>12</strong>
+              <span>de 28</span>
+            </div>
+          </div>
+
+          <div class="cycle-card-meta">
+            <small>Seu ciclo atual</small>
+            <em>Fase Folicular</em>
+            <p>Faltam 2 dias para o período fértil</p>
+          </div>
+        </div>
+
+        <div class="phase-track">
+          <div class="phase-line" aria-hidden="true">
+            <i class="done"></i>
+            <i class="active"></i>
+            <i></i>
+            <i></i>
+          </div>
+          <div class="phase-labels">
+            <span>Menstrual</span>
+            <span class="is-active">Folicular</span>
+            <span>Ovulatória</span>
+            <span>Lútea</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="tip-card"
+          (click)="selectTab('care')"
+        >
+          <span class="tip-icon" aria-hidden="true">
+            <app-icon name="lightbulb" [size]="14" />
+          </span>
+          <div>
+            <b>Dica de hoje</b>
+            <p>Aproveite a energia renovada com exercícios leves.</p>
+          </div>
+          <app-icon name="chevronRight" [size]="14" />
+        </button>
+      }
+
+      @if (activeTab() === 'care') {
+        <div class="hello-block">
+          <div class="hello">Cuidados</div>
+          <p class="hello-sub">Rotina personalizada para sua fase</p>
+        </div>
+
+        <div class="care-hero-mini">
+          <span class="care-phase-pill">🌱 Fase Atual</span>
+          <strong>Folicular 🌱</strong>
+          <div class="care-progress-row">
+            <div class="care-progress-track">
+              <div [class]="progressClass()"></div>
+            </div>
+            <span>{{ completedCare() }}/{{ careItems().length }}</span>
+          </div>
+        </div>
+
+        <ul class="care-checklist">
+          @for (item of careItems(); track item.id) {
+            <li>
+              <button
+                type="button"
+                class="care-check-item"
+                [class.is-done]="item.done"
+                (click)="toggleCareItem(item.id)"
+              >
+                <span class="care-check-box" aria-hidden="true">
+                  @if (item.done) {
+                    <app-icon name="check" [size]="10" [strokeWidth]="3" />
+                  }
+                </span>
+                <span>{{ item.title }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+      }
+
+      @if (activeTab() === 'cycle') {
+        <div class="hello-block">
+          <div class="hello">Calendário &amp; Ciclo</div>
+          <p class="hello-sub">Modo Avançado • Histórico de 6 ciclos</p>
+        </div>
+
+        <div class="mini-calendar-card">
+          <div class="mini-calendar-head">
+            <strong>Novembro 2026</strong>
+            <span>28 dias</span>
+          </div>
+          <div class="mini-calendar-weekdays" aria-hidden="true">
+            <span>D</span>
+            <span>S</span>
+            <span>T</span>
+            <span>Q</span>
+            <span>Q</span>
+            <span>S</span>
+            <span>S</span>
+          </div>
+          <div class="mini-calendar-grid">
+            @for (d of calendarDays; track d.day) {
+              <span [class]="'cal-day cal-day--' + d.type">
+                {{ d.day }}
+              </span>
+            }
+          </div>
+          <div class="mini-legend">
+            <span>
+              <i class="dot menstrual"></i> Menstruação
+            </span>
+            <span>
+              <i class="dot fertile"></i> Fértil
+            </span>
+            <span>
+              <i class="dot tpm"></i> TPM
+            </span>
+          </div>
+        </div>
+
+        <div class="mini-history-pill">
+          <app-icon name="sparkles" [size]="14" />
+          <span>Média calculada automaticamente pelo histórico</span>
+        </div>
+      }
+
+      @if (activeTab() === 'reminders') {
+        <div class="hello-block">
+          <div class="hello">Lembretes</div>
+          <p class="hello-sub">Saúde e datas especiais</p>
+        </div>
+
+        <div class="mini-chips" aria-hidden="true">
+          <span class="is-selected">Todos</span>
+          <span>Lembretes</span>
+          <span>Datas Especiais</span>
+        </div>
+
+        <div class="mini-reminder-list">
+          <div class="mini-reminder-card">
+            <span class="rem-badge rem-badge--med">Medicação</span>
+            <strong>Ácido fólico / Vitamina</strong>
+            <small>Diário • 08:00</small>
+          </div>
+          <div class="mini-reminder-card">
+            <span class="rem-badge rem-badge--exam">Consulta</span>
+            <strong>Check-up ginecológico</strong>
+            <small>Alerta 3d e 1d antes</small>
+          </div>
+          <div class="mini-reminder-card">
+            <span class="rem-badge rem-badge--date">Anual</span>
+            <strong>Aniversário de namoro</strong>
+            <small>Data especial recorrente</small>
+          </div>
+        </div>
+      }
+
+      @if (activeTab() === 'settings') {
+        <div class="hello-block">
+          <div class="hello">Configurações</div>
+          <p class="hello-sub">Personalize sua experiência no Ela+</p>
+        </div>
+
+        <div class="mini-settings-list">
+          <div class="mini-setting-row">
+            <div>
+              <strong>Notificações</strong>
+              <small>1ª notificação às 08:00</small>
+            </div>
+            <span class="mini-pill-on">Ativo</span>
+          </div>
+
+          <button
+            type="button"
+            class="mini-setting-row mini-setting-btn"
+            (click)="toggleDarkPreview()"
+          >
+            <div>
+              <strong>Tema escuro</strong>
+              <small>Toque para testar no mockup</small>
+            </div>
+            <span class="mini-switch" [class.is-on]="darkPreview()">
+              <app-icon name="moon" [size]="11" />
+            </span>
+          </button>
+
+          <div class="mini-setting-row">
+            <div>
+              <strong>Compartilhamento do Casal</strong>
+              <small>Dados, notas e métricas</small>
+            </div>
+            <app-icon name="chevronRight" [size]="14" />
+          </div>
+
+          <div class="mini-setting-row">
+            <div>
+              <strong>Privacidade SQLCipher</strong>
+              <small>Banco local criptografado</small>
+            </div>
+            <app-icon name="shieldCheck" [size]="15" class="shield-ok" />
+          </div>
+        </div>
+      }
+    </div>
+
+    <nav class="phone-tabs" aria-label="Navegação do aplicativo no mockup">
+      @for (tab of tabs; track tab.id) {
+        <button
+          type="button"
+          class="phone-tab"
+          [class.is-selected]="activeTab() === tab.id"
+          [attr.aria-pressed]="activeTab() === tab.id"
+          (click)="selectTab(tab.id)"
+        >
+          <app-icon [name]="tab.icon" [size]="15" />
+          <small>{{ tab.label }}</small>
+        </button>
+      }
+    </nav>
+  </div>
+
+  <div class="floating-card prediction">
+    <span class="float-icon" aria-hidden="true">
+      <app-icon name="calendarDays" [size]="22" />
+    </span>
+    <div>
+      <small>Alertas antecipados</small>
+      <b>3 dias, 1 dia e no dia</b>
+    </div>
+  </div>
+
+  <div class="floating-card reminder">
+    <span class="lotus" aria-hidden="true">❀</span>
+    <b>Explore o app acima</b>
+    <p>Clique nas 5 abas para ver Início, Cuidados, Ciclo, Lembretes e Config.</p>
+    <app-icon name="heart" [size]="18" class="reminder-heart" />
+  </div>
+
+  <div class="leaf leaf-one" aria-hidden="true">❧</div>
+  <div class="leaf leaf-two" aria-hidden="true">❧</div>
+</div>

@@ -2,6 +2,7 @@
 node_modules/
 dist/
 coverage/
+.angular/
 .vite/
 .vercel/
 
@@ -10,6 +11,9 @@ coverage/
 .env.*
 !.env.example
 *.local
+
+# Gerado pelo scripts/set-env.mjs em cada build
+src/environments/environment.ts
 
 # Logs e arquivos do sistema
 *.log

@@ -1,37 +1,47 @@
 {
   "name": "ela-mais-landing",
-  "private": true,
   "version": "1.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview",
-    "lint": "eslint .",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage",
+    "ng": "ng",
+    "start": "node --env-file-if-exists=.env scripts/set-env.mjs && ng serve",
+    "dev": "node --env-file-if-exists=.env scripts/set-env.mjs && ng serve",
+    "postinstall": "node --env-file-if-exists=.env scripts/set-env.mjs",
+    "build": "node --env-file-if-exists=.env scripts/set-env.mjs && ng build",
+    "watch": "node --env-file-if-exists=.env scripts/set-env.mjs && ng build --watch --configuration development",
+    "test": "node --env-file-if-exists=.env scripts/set-env.mjs && ng test --watch=false",
+    "test:watch": "node --env-file-if-exists=.env scripts/set-env.mjs && ng test --watch",
+    "test:coverage": "node --env-file-if-exists=.env scripts/set-env.mjs && ng test --watch=false --coverage",
+    "lint": "node --env-file-if-exists=.env scripts/set-env.mjs && eslint .",
     "audit": "npm audit --audit-level=high",
     "check": "npm run lint && npm run test && npm run build",
     "ci": "npm run lint && npm run test:coverage && npm run audit && npm run build"
   },
   "dependencies": {
-    "lucide-react": "^0.468.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/forms": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
   },
   "devDependencies": {
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
     "@eslint/js": "^10.0.1",
-    "@testing-library/jest-dom": "^8.0.0",
-    "@testing-library/react": "^16.3.3",
-    "@vitejs/plugin-react": "^4.3.4",
     "@vitest/coverage-v8": "^5.1.2",
+    "angular-eslint": "^22.8.0",
     "eslint": "^10.16.0",
-    "eslint-plugin-react-hooks": "^7.1.1",
-    "eslint-plugin-react-refresh": "^0.5.8",
-    "globals": "^17.14.0",
-    "jsdom": "^31.0.1",
-    "vite": "^6.0.5",
-    "vitest": "^5.1.2"
+    "jsdom": "^31.0.0",
+    "prettier": "^3.8.1",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.0.0"
+  },
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
   }
 }

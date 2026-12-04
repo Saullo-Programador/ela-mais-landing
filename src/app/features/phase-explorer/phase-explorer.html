@@ -1,0 +1,53 @@
+<section class="phases-section" id="fases" aria-labelledby="phases-title">
+  <div class="container">
+    <app-section-heading
+      id="phases-title"
+      kicker="5 ETAPAS NO APP"
+      icon="sparkles"
+      align="center"
+      description="O Ela+ identifica automaticamente em que momento do ciclo você está e sugere ações práticas para o seu dia."
+      class="phases-header"
+    >
+      Cada fase tem seu ritmo.
+      <br />
+      <span>E seus cuidados.</span>
+    </app-section-heading>
+
+    <div class="phase-pills" role="tablist" aria-label="Fases do ciclo no Ela+">
+      @for (phase of cyclePhases; track phase.id) {
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="phase.id === current().id"
+          [class]="phasePillClass(phase.id)"
+          (click)="selectPhase(phase.id)"
+        >
+          <span class="phase-pill-dot" aria-hidden="true"></span>
+          {{ phase.name }}
+        </button>
+      }
+    </div>
+
+    <article [class]="'phase-detail-card phase-detail-card--' + current().id">
+      <div class="phase-detail-info">
+        <span class="phase-detail-badge">{{ current().badge }}</span>
+        <h3>Fase {{ current().name }}</h3>
+        <p>{{ current().summary }}</p>
+      </div>
+
+      <div class="phase-detail-actions">
+        <h4>Sugestões de autocuidado no app</h4>
+        <ul>
+          @for (action of current().actions; track action) {
+            <li>
+              <span class="phase-action-check" aria-hidden="true">
+                <app-icon name="check" [size]="14" />
+              </span>
+              <span>{{ action }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </article>
+  </div>
+</section>

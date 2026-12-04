@@ -1,0 +1,43 @@
+<section class="faq-section" id="duvidas" aria-labelledby="faq-title">
+  <div class="container faq-inner">
+    <app-section-heading
+      id="faq-title"
+      kicker="PERGUNTAS FREQUENTES"
+      icon="helpCircle"
+      align="center"
+      description="Veja os principais detalhes de funcionamento, privacidade e recursos do aplicativo Android."
+      class="faq-header"
+    >
+      Dúvidas sobre o Ela+
+    </app-section-heading>
+
+    <div class="faq-list">
+      @for (item of faqs; track item.question; let index = $index) {
+        <div class="faq-item" [class.is-open]="openIndex() === index">
+          <h3>
+            <button
+              [id]="'faq-btn-' + index"
+              type="button"
+              class="faq-trigger"
+              [attr.aria-expanded]="openIndex() === index"
+              [attr.aria-controls]="'faq-panel-' + index"
+              (click)="toggle(index)"
+            >
+              <span>{{ item.question }}</span>
+              <app-icon name="chevronDown" [size]="19" class="faq-chevron" />
+            </button>
+          </h3>
+          <div
+            [id]="'faq-panel-' + index"
+            role="region"
+            [attr.aria-labelledby]="'faq-btn-' + index"
+            [hidden]="openIndex() !== index"
+            class="faq-panel"
+          >
+            <p>{{ item.answer }}</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

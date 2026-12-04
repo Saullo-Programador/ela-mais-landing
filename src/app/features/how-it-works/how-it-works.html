@@ -1,0 +1,26 @@
+<section class="intro-section" id="como-funciona" aria-labelledby="how-title">
+  <div class="container intro-inner">
+    <app-section-heading
+      id="how-title"
+      kicker="UM MOMENTO PARA VOCÊ"
+      icon="sparkles"
+      align="center"
+      description="Informação e cuidado para acompanhar cada fase, com mais consciência e tranquilidade."
+    >
+      Um jeito mais leve de
+      <br />
+      <span>entender seu corpo.</span>
+    </app-section-heading>
+
+    <ol class="steps">
+      @for (step of steps; track step.number) {
+        <li
+          app-step-card
+          [number]="step.number"
+          [title]="step.title"
+          [text]="step.text"
+        ></li>
+      }
+    </ol>
+  </div>
+</section>

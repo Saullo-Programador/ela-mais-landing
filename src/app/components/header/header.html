@@ -1,0 +1,39 @@
+<header class="header" [class.header--scrolled]="scrolled()">
+  <div class="container nav-wrap">
+    <app-logo></app-logo>
+
+    <button
+      #toggle
+      class="menu-toggle"
+      type="button"
+      [attr.aria-label]="menuOpen() ? 'Fechar menu' : 'Abrir menu'"
+      [attr.aria-expanded]="menuOpen()"
+      aria-controls="main-nav"
+      (click)="toggleMenu()"
+    >
+      <app-icon [name]="menuOpen() ? 'x' : 'menu'" [size]="24" />
+    </button>
+
+    <nav
+      #nav
+      id="main-nav"
+      class="nav-links"
+      [class.open]="menuOpen()"
+      aria-label="Navegação principal"
+    >
+      @for (link of navLinks; track link.id) {
+        <a
+          [href]="'#' + link.id"
+          [attr.aria-current]="activeSection() === link.id ? 'location' : null"
+          (click)="closeMenu()"
+        >
+          {{ link.label }}
+        </a>
+      }
+    </nav>
+
+    <a app-button href="#conheca" iconLeft="smartphone" class="nav-cta">
+      Conheça o app
+    </a>
+  </div>
+</header>
